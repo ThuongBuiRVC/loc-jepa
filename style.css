@@ -175,7 +175,7 @@ details{margin-top:18px;font-size:16px}summary{cursor:pointer;font-weight:600;pa
 .stage .layer rect{fill:#6fa9dc;rx:2px}
 .stage .round{rx:12px}.stage .pill{fill:#fff;rx:8px}.stage .next{fill:none;stroke:#fff;stroke-width:3}
 .stage text{font-size:17px;font-weight:700;text-anchor:middle;fill:var(--navy)}.stage tspan{font-size:15px;font-weight:500}.stage .on{fill:#fff}.stage .left{text-anchor:start}
-.stage .how{font-size:15px;font-weight:600}.stage .why{font-size:15px;font-weight:500}.stage .on.how{fill:#cfe5ff}.stage .ink.how{fill:var(--teal)}.stage .rest{fill:#b9c8d6}.stage .best{fill:var(--teal)}.stage .ring{fill:none;stroke:var(--teal);stroke-width:4}
+.stage .how{font-size:15px;font-weight:600}.stage .why{font-size:15px;font-weight:500}.stage .on.how{fill:#cfe5ff}.stage .ink.how{fill:var(--teal)}.stage .rest{fill:#b9c8d6}.stage .best{fill:var(--teal)}.stage .step{font-size:20px;font-weight:800}.stage .was{fill:none;stroke:#00182c;stroke-width:3;stroke-dasharray:8 5}.stage .pane{fill:#cfe0ff}.stage .ring{fill:none;stroke:var(--teal);stroke-width:4}
 
 .duel{display:grid;grid-template-columns:auto 1fr;gap:9px clamp(16px,3vw,44px);align-items:center;font-weight:600}
 .duel p{max-width:none;display:flex;white-space:nowrap;align-items:center;gap:10px;margin:0;font-weight:700}
