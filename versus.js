@@ -8,9 +8,9 @@
     brisbane: ["Night in Brisbane", "On this night drive BoQ is clearly better, and dark roads remain the weak point of Localization JEPA"],
   };
   const at = $("versus-at"), go = $("versus-go"), box = $("versus");
-  const cells = METHOD.map((name) => {
+  const cells = METHOD.map((name, m) => {
     const f = document.createElement("figure"), i = new Image(), c = document.createElement("figcaption"), d = document.createElement("span");
-    c.append(name, d); f.append(i, c); box.append(f); return { f, i, d };
+    c.append(name, d); f.append(i, c); box.append(f); return { f, i, d, kind: m ? "" : "ours" };
   });
   const file = (d, kind, n) => `media/compare/${d.name}/${kind}${String(n).padStart(3, "0")}.webp`;
   let now = COMPARE[0], timer = 0, seen = false, held = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -18,10 +18,10 @@
   function show() {
     const k = +at.value;
     $("versus-live").src = file(now, "q", now.live[k]);
-    cells.forEach(({ f, i, d }, m) => {
+    cells.forEach(({ f, i, d, kind }, m) => {
       const off = now.off[m][k], right = off < now.near;
       i.src = file(now, "m", now.maps[m][k]);
-      f.className = right ? "answer" : "answer no";
+      f.className = right ? kind : `${kind} no`;
       d.textContent = off < 10 ? `${off.toFixed(1)} m away` : off < 1000 ? `${Math.round(off)} m away` : `${(off / 1000).toFixed(1)} km away`;
       i.alt = `Map photo chosen by ${METHOD[m]}, ${d.textContent}`;
     });
