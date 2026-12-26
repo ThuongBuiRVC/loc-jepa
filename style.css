@@ -204,7 +204,7 @@ td b{font-weight:800}
 .exact{margin-top:48px}.exact thead tr:first-child th[colspan]{text-align:center;border-bottom:1px solid var(--line)}.exact td:nth-child(6),.exact thead tr:last-child th:nth-child(5){border-left:1px solid var(--line)}.exact thead tr:last-child th{text-align:right}
 footer{padding-block:40px 52px;background:var(--tint);border-top:4px solid var(--teal)}
 .foot{display:flex;gap:18px;align-items:center;margin-bottom:26px}.foot img{flex:none}
-.foot b{display:block;font-size:18px;color:var(--navy)}
+.foot b{display:block;font-size:18px;color:var(--navy)}.foot span{display:block;margin-top:4px;font-size:16px;color:var(--ink)}.foot strong{color:var(--navy)}
 footer h2{font-size:18px;margin-bottom:8px}
 footer p{font-size:14.5px;color:var(--soft);max-width:110ch}
 
