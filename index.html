@@ -10,7 +10,7 @@
 <meta property="og:image" content="media/city/cover_live.jpg">
 <link rel="icon" href="media/hcmute.png">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -151,27 +151,18 @@
 <section class="tint" id="method"><div class="in">
   <div class="head"><h2>How Localization JEPA recognizes a place</h2>
     <p>Photos of the first drive and of today pass through the same network and the same filter, and the place that fits best over several seconds is the answer</p></div>
-  <div class="scroll" tabindex="0" role="region" aria-label="Diagram of Localization JEPA"><svg class="stage" id="stage" viewBox="-3 0 1168 512" role="img" aria-label="Photos of the first drive and today's photo go through the same frozen V-JEPA 2.1 network and the same weather filter, which is learned in a simulator from the same place under different weather. Each photo becomes a grid of features. Today's grid is compared with every stored grid, which gives a cost for every place along the route. The slow observer finds the region, the fast observer picks the place within 10 metres of it.">
-    <g class="wire"><path d="M180 194H217M180 404H217M345 194H387M345 404H387M525 194H567M525 404H567M460 86V112M683 194H709V250H727M683 404H709V330H727M935 290H960V182H977M960 290H977M1072 214V250M1072 325V364"/></g>
-    <g class="tip"><path d="M225 194l-12-6v12zM225 404l-12-6v12zM395 194l-12-6v12zM395 404l-12-6v12zM575 194l-12-6v12zM575 404l-12-6v12zM460 120l-6-12h12zM735 250l-12-6v12zM735 330l-12-6v12zM985 182l-12-6v12zM985 290l-12-6v12zM1072 258l-6-12h12zM1072 372l-6-12h12z"/></g>
-    <svg x="322" y="4" width="130" height="78" viewBox="0 0 480 288"><image href="media/method/sunny.webp" width="480" height="288"/></svg><svg x="468" y="4" width="130" height="78" viewBox="0 0 480 288"><image href="media/method/other.webp" width="480" height="288"/></svg><text class="left" x="614" y="38">Simulator<tspan x="614" dy="21">same place, other weather</tspan></text>
-    <rect class="card" x="8" y="132" width="180" height="108"/><rect class="card" x="4" y="136" width="180" height="108"/><svg x="0" y="140" width="180" height="108" viewBox="0 0 480 288"><image href="media/method/map.webp" width="480" height="288"/></svg><svg x="0" y="350" width="180" height="108" viewBox="0 0 480 288"><image href="media/method/live.webp" width="480" height="288"/></svg>
-    <text x="90" y="270">First drive</text><text x="90" y="480">Today</text>
-    <rect class="net" x="225" y="120" width="120" height="360"/><g class="layer"><rect x="241" y="152" width="7" height="84"/><rect x="254" y="152" width="7" height="84"/><rect x="267" y="152" width="7" height="84"/><rect x="280" y="152" width="7" height="84"/><rect x="293" y="152" width="7" height="84"/><rect x="306" y="152" width="7" height="84"/><rect x="319" y="152" width="7" height="84"/><rect x="241" y="362" width="7" height="84"/><rect x="254" y="362" width="7" height="84"/><rect x="267" y="362" width="7" height="84"/><rect x="280" y="362" width="7" height="84"/><rect x="293" y="362" width="7" height="84"/><rect x="306" y="362" width="7" height="84"/><rect x="319" y="362" width="7" height="84"/></g><text class="on" x="285" y="292">V-JEPA 2.1<tspan x="285" dy="21">frozen</tspan></text>
-    <rect class="filter" x="395" y="120" width="130" height="360"/><text class="on" x="460" y="262">Weather filter<tspan x="460" dy="24">removes weather</tspan><tspan x="460" dy="20">keeps the place</tspan></text><circle class="dot" cx="395" cy="120" r="15"/><text class="num" x="395" y="126">1</text>
-    <rect class="card" x="585" y="130" width="108" height="108"/><rect class="card" x="580" y="135" width="108" height="108"/><g id="grid-map" transform="translate(575 140)"></g><g id="grid-live" transform="translate(575 350)"></g>
-    <text x="629" y="270">Stored map</text><text x="629" y="480">Today</text>
-    <rect class="card" x="735" y="190" width="200" height="200"/><text x="835" y="216">Compare with every</text><text x="835" y="236">photo of the route</text><g id="cost"></g><text x="835" y="380"><tspan>800 m of the route</tspan></text><circle class="dot" cx="735" cy="190" r="15"/><text class="num" x="735" y="196">2</text>
-    <rect class="filter" x="985" y="140" width="175" height="74"/><text class="on" x="1072" y="172">Find the area<tspan x="1072" dy="22">on the whole route</tspan></text>
-    <rect class="filter" x="985" y="258" width="175" height="67"/><text class="on" x="1072" y="286">Pick the photo<tspan x="1072" dy="22">within 10 m of it</tspan></text>
-    <circle class="dot" cx="985" cy="140" r="15"/><text class="num" x="985" y="146">3</text><text x="1080" y="122">Follow the car</text><rect class="hit" x="981" y="372" width="179" height="113"/><svg x="985" y="376" width="171" height="103" viewBox="0 0 480 288"><image href="media/method/map.webp" width="480" height="288"/></svg><text x="1072" y="506">Place found</text>
+  <div class="scroll" tabindex="0" role="region" aria-label="Diagram of Localization JEPA"><svg class="stage" id="stage" viewBox="-3 0 1168 516" role="img" aria-label="Photos of the first drive and of today go through the frozen V-JEPA 2.1 encoder and a weather filter learned in a simulator. Then today's photo is compared with every stored photo, and a Viterbi-style search over the last seconds picks the place.">
+    <g class="wire"><path d="M188 194H204M180 404H204M322 194H338M322 404H338M526 194H542M526 404H542M668 194H684M658 404H684M932 240H948M436 86V102M1058 350V370"/></g><g class="tip"><path d="M212 194l-12-6v12zM212 404l-12-6v12zM346 194l-12-6v12zM346 404l-12-6v12zM550 194l-12-6v12zM550 404l-12-6v12zM692 194l-12-6v12zM692 404l-12-6v12zM956 240l-12-6v12zM436 110l-6-12h12zM1058 378l-6-12h12z"/></g>
+    <svg x="300" y="4" width="130" height="78" viewBox="0 0 480 288"><image href="media/method/sunny.webp" width="480" height="288"/></svg><svg x="442" y="4" width="130" height="78" viewBox="0 0 480 288"><image href="media/method/other.webp" width="480" height="288"/></svg><text class="left" x="588" y="38">Simulator<tspan x="588" dy="21">same place, other weather</tspan></text>
+    <rect class="card" x="8" y="132" width="180" height="108"/><rect class="card" x="4" y="136" width="180" height="108"/><svg x="0" y="140" width="180" height="108" viewBox="0 0 480 288"><image href="media/method/map.webp" width="480" height="288"/></svg><svg x="0" y="350" width="180" height="108" viewBox="0 0 480 288"><image href="media/method/live.webp" width="480" height="288"/></svg><text x="90" y="270">First drive</text><text x="90" y="480">Today</text>
+    <rect class="net" x="212" y="110" width="110" height="376"/><text class="on name" x="267" y="252">V-JEPA 2.1</text><text class="on how" x="267" y="276">frozen</text><text class="on why" x="267" y="314">turns photos</text><text class="on why" x="267" y="334">into features</text>
+    <rect class="filter" x="346" y="110" width="180" height="376"/><text class="on name" x="436" y="240">Weather filter</text><text class="on how" x="436" y="266">generalized</text><text class="on how" x="436" y="285">eigenvectors + PCA</text><text class="on why" x="436" y="324">removes what sun,</text><text class="on why" x="436" y="344">rain and night change</text>
+    <rect class="card" x="560" y="130" width="108" height="108"/><rect class="card" x="555" y="135" width="108" height="108"/><g id="grid-map" transform="translate(550 140)"></g><g id="grid-live" transform="translate(550 350)"></g><text x="604" y="270">Stored map</text><text x="604" y="480">Today</text>
+    <rect class="card round" x="692" y="110" width="240" height="376"/><text class="ink name" x="812" y="138">Photo matching</text><text class="ink how" x="812" y="160">feature distance</text><text class="ink why" x="812" y="186">shortest bar = most similar</text><g id="rows"></g>
+    <rect class="filter" x="956" y="110" width="204" height="240"/><text class="on name" x="1058" y="138">Tracking over time</text><text class="on how" x="1058" y="160">Viterbi-style search</text><text class="on why" x="1058" y="186">avoids look-alike streets</text><rect class="pill" x="976" y="206" width="164" height="48"/><text x="1058" y="236">Area on the route</text><path class="next" d="M1058 256v18M1051 268l7 8 7-8"/><rect class="pill" x="976" y="280" width="164" height="48"/><text x="1058" y="310">Best photo in it</text>
+    <rect class="hit" x="970" y="378" width="176" height="107"/><svg x="974" y="382" width="168" height="99" viewBox="0 0 480 288"><image href="media/method/map.webp" width="480" height="288"/></svg><text x="1058" y="508">Place found</text>
   </svg></div>
-  <ol class="steps">
-    <li><h3>Remove the weather</h3><p>The simulator shows one spot in sun, rain and dark, so whatever changes between those photos is weather, and the filter takes that part out of the features</p><small>Generalized eigenvectors, then PCA</small></li>
-    <li><h3>Compare with the route</h3><p>Today&rsquo;s photo is compared with every photo of the first drive, and the curve shows how different each one is, so its lowest point is the best match</p><small>Squared feature distance with small image shifts</small></li>
-    <li><h3>Follow the car</h3><p>Two streets can look alike in one photo, so the last seconds of driving first tell which area the car is in, and then the best photo near that area is picked</p><small>Dynamic programming over position and speed, as in Viterbi</small></li>
-  </ol>
-  <p class="note">Grids and curve computed from this winter photo in Toronto</p>
+  <p class="note">Real features and distances of this winter photo in Toronto, with five of the stored photos shown</p>
 </div></section>
 
 <section class="in" id="results">
@@ -235,17 +226,17 @@
 </div></footer>
 
 <script src="lib/leaflet.js"></script>
-<script src="data.js?v=15"></script>
-<script src="city.js?v=15"></script>
-<script src="bench.js?v=15"></script>
-<script src="pilot.js?v=15"></script>
-<script src="app.js?v=15"></script>
-<script src="ride.js?v=15"></script>
-<script src="lane.js?v=15"></script>
-<script src="top.js?v=15"></script>
-<script src="compare.js?v=15"></script>
-<script src="versus.js?v=15"></script>
-<script src="method.js?v=15"></script>
-<script src="stage.js?v=15"></script>
+<script src="data.js?v=16"></script>
+<script src="city.js?v=16"></script>
+<script src="bench.js?v=16"></script>
+<script src="pilot.js?v=16"></script>
+<script src="app.js?v=16"></script>
+<script src="ride.js?v=16"></script>
+<script src="lane.js?v=16"></script>
+<script src="top.js?v=16"></script>
+<script src="compare.js?v=16"></script>
+<script src="versus.js?v=16"></script>
+<script src="method.js?v=16"></script>
+<script src="stage.js?v=16"></script>
 </body>
 </html>
