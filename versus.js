@@ -4,9 +4,9 @@
   const METHOD = ["Localization JEPA", "NetVLAD", "CosPlace", "EigenPlaces", "SALAD", "BoQ", "MegaLoc"], SECONDS = 2.2;
   const MAP = [7.2, 16.38, 8.19, 8.19, 33.79, 49.15, 33.79], DRIVES = COMPARE.drives;                          // MB for 1,000 places
   const TEXT = {
-    germany: ["Country road in Germany", "On this country road Localization JEPA is the most accurate"],
-    toronto: ["Winter in Toronto", "In falling snow Localization JEPA is the most accurate"],
-    brisbane: ["Night in Brisbane", "At night with few street lights BoQ is the most accurate"],
+    germany: ["Country road in Germany", "On 4Seasons Localization JEPA is the most accurate of the seven", "4Seasons", 1],
+    toronto: ["Winter in Toronto", "On Boreas Localization JEPA is the most accurate of the seven", "Boreas", 0],
+    brisbane: ["Night in Brisbane", "On Brisbane BoQ is the most accurate of the seven", "Brisbane", 3],
   };
   const at = $("versus-at"), go = $("versus-go"), box = $("versus");
   const cells = METHOD.map((name, m) => {
@@ -39,8 +39,8 @@
     now = DRIVES[n];
     at.value = now.live.findIndex((_, k) => new Set(now.off.map((r) => r[k] < now.near)).size > 1);          // the first photo on which the methods disagree
     if (seen) show();
-    $("versus-over").textContent = `Right place within ${now.near}\u00a0m of the car`;
-    $("versus-bars").innerHTML = METHOD.map((name, m) => `<span class="${m ? "" : "us"}">${name}</span><i style="--k:${now.right[m] / 100}"><b>${now.right[m] < 1 ? now.right[m].toFixed(1) : Math.round(now.right[m])}%</b></i>`).join("");
+    $("versus-over").textContent = `Right place within ${now.near}\u00a0m, average over all ${TEXT[now.name][2]} drives`;
+    $("versus-bars").innerHTML = METHOD.map((name, m) => [name, m, COMPARE.scores[m][TEXT[now.name][3]]]).map(([name, m, v]) => `<span class="${m ? "" : "us"}">${name}</span><i style="--k:${v / 100}"><b>${v.toFixed(1)}%</b></i>`).join("");
     $("versus-says").textContent = TEXT[now.name][1];
     if (timer) run(true);
   });
