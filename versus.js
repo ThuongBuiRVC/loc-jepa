@@ -1,11 +1,12 @@
 "use strict";
-/* Place recognition methods on the same photos, then accuracy against map size. Data: compare.js, built by drive.compare_page. */
+/* Place recognition methods on the same photos, then the size of their maps. Data: compare.js, built by drive.compare_page. */
 {
   const METHOD = ["Localization JEPA", "NetVLAD", "CosPlace", "EigenPlaces", "SALAD", "BoQ", "MegaLoc"], SECONDS = 2.2;
   const MAP = [7.2, 16.38, 8.19, 8.19, 33.79, 49.15, 33.79], DRIVES = COMPARE.drives;                          // MB for 1,000 places
   const TEXT = {
     germany: ["Country road in Germany", "On 4Seasons Localization JEPA is the most accurate of the seven", "4Seasons", 1],
     toronto: ["Winter in Toronto", "On Boreas Localization JEPA is the most accurate of the seven", "Boreas", 0],
+    oxford: ["Night in Oxford", "On Oxford SALAD is the most accurate of the seven", "Oxford", 2],
     brisbane: ["Night in Brisbane", "On Brisbane BoQ is the most accurate of the seven", "Brisbane", 3],
   };
   const at = $("versus-at"), go = $("versus-go"), box = $("versus");
@@ -39,7 +40,7 @@
     now = DRIVES[n];
     at.value = now.live.findIndex((_, k) => new Set(now.off.map((r) => r[k] < now.near)).size > 1);          // the first photo on which the methods disagree
     if (seen) show();
-    $("versus-over").textContent = `Right place within ${now.near}\u00a0m, average over all ${TEXT[now.name][2]} drives`;
+    $("versus-over").textContent = `Right place within ${now.near}\u00a0m on the ${TEXT[now.name][2]} benchmark`;
     $("versus-bars").innerHTML = METHOD.map((name, m) => [name, m, COMPARE.scores[m][TEXT[now.name][3]]]).map(([name, m, v]) => `<span class="${m ? "" : "us"}">${name}</span><i style="--k:${v / 100}"><b>${v.toFixed(1)}%</b></i>`).join("");
     $("versus-says").textContent = TEXT[now.name][1];
     if (timer) run(true);
@@ -49,8 +50,6 @@
     if (!held) run(e.isIntersecting);
   }, { threshold: .15 }).observe(box);
 
-  const right = COMPARE.scores.map(([toronto, germany]) => (toronto + germany) / 2), order = METHOD.map((_, m) => m).sort((a, b) => (a && b ? right[b] - right[a] : a - b));
-  const bar = (k, text, m) => `<p class="${m ? "" : "us"}"><i style="--k:${k}"></i>${text}</p>`;
-  $("duel").innerHTML = "<span></span><h3>Right place within 2.5 m <small>Boreas and 4Seasons</small></h3><h3>Map for a 100 km route <small>smaller is better</small></h3>" + order.map((m) =>
-    `<span class="${m ? "" : "us"}">${METHOD[m]}</span>${bar(right[m] / 100, `${right[m].toFixed(1)}%`, m)}${bar(MAP[m] / Math.max(...MAP), `${MAP[m].toFixed(1)} MB`, m)}`).join("");
+  const order = METHOD.map((_, m) => m).sort((a, b) => MAP[a] - MAP[b]);
+  $("duel").innerHTML = order.map((m) => `<span class="${m ? "" : "us"}">${METHOD[m]}</span><p class="${m ? "" : "us"}"><i style="--k:${MAP[m] / Math.max(...MAP)}"></i>${MAP[m].toFixed(1)} MB</p>`).join("");
 }
