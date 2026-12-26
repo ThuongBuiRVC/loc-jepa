@@ -136,7 +136,9 @@
   }), (k) => {
     const [c, , color] = ORDER[k], d = "M" + PILOT.paths[c].map(([x, y]) => `${(x * 960).toFixed(1)} ${(y * 540).toFixed(1)}`).join("L");
     under.setAttribute("d", d); line.setAttribute("d", d); line.setAttribute("stroke", color);
-    $("orders").style.setProperty("--c", color);
+    $("orders").style.setProperty("--c", color); $("arch").style.setProperty("--c", color);
+    $("arch-icon").setAttribute("d", ARROW[c]); $("arch-word").textContent = ORDER[k][1];
+    $("arch-path").setAttribute("d", "M" + PILOT.paths[c].map(([x, y]) => `${(x * 1059.6 - 49.8).toFixed(1)} ${(y * 596).toFixed(1)}`).join("L"));   // the picture is cut to 960 x 596
     for (const e of [under, line]) { const n = e.getTotalLength(); e.style.transition = "none"; e.style.strokeDasharray = n; e.style.strokeDashoffset = n; e.getBoundingClientRect(); e.style.transition = "stroke-dashoffset .7s ease-out"; e.style.strokeDashoffset = 0; }
   });
 }

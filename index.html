@@ -10,7 +10,7 @@
 <meta property="og:image" content="media/city/cover_live.jpg">
 <link rel="icon" href="media/hcmute.png">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -73,6 +73,27 @@
       <div class="orders" id="orders" role="group" aria-label="Command"></div></div>
   </div>
 
+  <h3 class="loop">How the command enters the driving AI</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="Diagram of the driving AI"><svg class="arch" id="arch" viewBox="0 0 1160 400" role="img" aria-label="The camera image goes to Localization JEPA and to the driving AI. Localization JEPA sends the command. Inside the driving AI an image encoder feeds a decoder that starts from five possible paths, fits them to the road and blends them into one. The command enters all three decoder steps.">
+    <rect class="frame" x="226" y="196" width="700" height="192"/>
+    <g class="feed"><path d="M95 224V84H226M190 285H250M390 285H428M572 285H606M750 285H784M904 285H966M320 344V366H678V346"/></g>
+    <g class="order"><path d="M500 84H596"/><path d="M698 134V170H500V222"/><path d="M698 170H678V222"/><path d="M698 170H844V222"/></g>
+    <g class="tips"><path d="M226 84l-11-6v12zM250 285l-11-6v12zM430 285l-11-6v12zM608 285l-11-6v12zM786 285l-11-6v12zM970 285l-11-6v12zM678 344l-6 11h12z"/></g>
+    <g class="tips order"><path d="M600 84l-11-6v12zM500 228l-6-11h12zM678 228l-6-11h12zM844 228l-6-11h12z"/></g>
+    <svg x="0" y="226" width="190" height="118" viewBox="0 0 960 596"><image href="media/junction.jpg" width="960" height="596" preserveAspectRatio="xMidYMid slice"/></svg>
+    <rect class="jepa" x="230" y="34" width="270" height="100"/>
+    <rect class="said" x="602" y="34" width="192" height="100"/><svg x="612" y="58" width="52" height="52" viewBox="0 0 48 48"><path class="icon" id="arch-icon"/></svg>
+    <g class="part"><rect x="252" y="230" width="138" height="114"/><rect x="432" y="230" width="140" height="114"/><rect x="610" y="230" width="140" height="114"/><rect x="788" y="230" width="116" height="114"/></g>
+    <g class="five"><path d="M500.0 334.0L497.8 328.2L494.1 322.5L489.7 316.8L484.5 311.0L478.9 305.2L472.7 299.5L466.2 293.8L459.2 288.0"/><path d="M500.0 334.0L499.0 328.2L497.2 322.5L495.1 316.8L492.7 311.0L490.1 305.2L487.2 299.5L484.1 293.8L480.8 288.0"/><path d="M500.0 334.0L500.0 328.2L500.0 322.5L500.0 316.8L500.0 311.0L500.0 305.2L500.0 299.5L500.0 293.8L500.0 288.0"/><path d="M500.0 334.0L501.0 328.2L502.8 322.5L504.9 316.8L507.3 311.0L509.9 305.2L512.8 299.5L515.9 293.8L519.2 288.0"/><path d="M500.0 334.0L502.2 328.2L505.9 322.5L510.3 316.8L515.5 311.0L521.1 305.2L527.3 299.5L533.8 293.8L540.8 288.0"/></g>
+    <svg x="970" y="226" width="190" height="118" viewBox="0 0 960 596"><image href="media/junction.jpg" width="960" height="596" preserveAspectRatio="xMidYMid slice"/><path class="out" id="arch-path"/></svg>
+    <text x="95" y="368">Camera image</text><text x="365" y="78">Localization JEPA<tspan x="365" dy="25">recognizes the place</tspan></text>
+    <text class="word" x="724" y="90" id="arch-word"></text><text class="left" x="604" y="24">Command</text>
+    <text class="left" x="252" y="219">Driving AI</text>
+    <text class="dim" x="321" y="282">Image encoder<tspan x="321" dy="23">FastViT</tspan></text><text class="dim" x="502" y="258">Five possible<tspan class="same" x="502" dy="19">paths</tspan></text>
+    <text class="dim" x="680" y="282">Fit them<tspan class="same" x="680" dy="21">to the road</tspan></text><text class="dim" x="846" y="282">Blend<tspan class="same" x="846" dy="21">into one</tspan></text>
+    <text x="1065" y="368">Path to steer along</text>
+  </svg></div>
+
   <h3 class="loop">Both working together on a 1.5&nbsp;km drive in the simulator</h3>
   <div class="tabs" id="drive-tabs" role="group" aria-label="Drive"></div>
   <div class="chain">
@@ -84,16 +105,7 @@
       <div class="view"><canvas id="cam" width="853" height="444" role="img" aria-label="Onboard camera with the path planned by the driving AI"></canvas><button id="play" type="button">Play</button></div></div>
   </div>
   <p class="says" id="drive-says"></p>
-  <details><summary>How the test was run</summary>
-    <ul>
-      <li>The driving AI is neuralPilot with 17 million weights, it takes one camera image and one command and returns a path, and we trained it on images of the same simulated town</li>
-      <li>The map was recorded at clear noon and the test drive ran under heavy cloud, once, on one route in the CARLA simulator</li>
-      <li>There was no other traffic, and traffic lights were ignored</li>
-      <li>The command was right 97.5% of the time, and the median position error was 1.5&nbsp;m</li>
-      <li>At the second junction the command was right, but the driving AI drifted 4&nbsp;m off the route and the car was put back behind the junction</li>
-      <li>For about 170&nbsp;m the car used the neighboring lane, which the 4&nbsp;m limit counts as passed</li>
-      <li>Vehicle speed came from the simulator, as a wheel encoder would give it, and the replay runs at four times real speed</li>
-    </ul></details>
+  <p class="note">One run in the CARLA simulator, without other traffic, in the town the driving AI was trained on</p>
   <video id="film" muted loop playsinline preload="auto"></video>
 </div></section>
 
@@ -198,11 +210,11 @@
 </div></footer>
 
 <script src="lib/leaflet.js"></script>
-<script src="data.js?v=8"></script>
-<script src="city.js?v=8"></script>
-<script src="bench.js?v=8"></script>
-<script src="pilot.js?v=8"></script>
-<script src="app.js?v=8"></script>
-<script src="ride.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="city.js?v=9"></script>
+<script src="bench.js?v=9"></script>
+<script src="pilot.js?v=9"></script>
+<script src="app.js?v=9"></script>
+<script src="ride.js?v=9"></script>
 </body>
 </html>

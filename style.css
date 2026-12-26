@@ -123,6 +123,15 @@ header :focus-visible{outline-color:#fff}
 .orders svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .orders button:hover{border-color:#fff}.orders [aria-pressed=true]{background:var(--c);border-color:var(--c);color:#00182c}
 .loop{margin:clamp(40px,5vw,64px) 0 18px;font-size:clamp(22px,2.2vw,29px)}
+.arch{display:block;width:100%;min-width:900px;height:auto}
+.arch .frame{fill:#0a3a61;rx:14px}.arch .jepa{fill:var(--teal);rx:10px}.arch .said{fill:var(--c);rx:10px}.arch .part rect{fill:#fff;rx:10px}
+.arch .feed path,.arch .order path{fill:none;stroke:#9fc0dc;stroke-width:3}.arch .order path{stroke:var(--c);stroke-width:4}
+.arch .tips path{fill:#9fc0dc;stroke:none}.arch .tips.order path{fill:var(--c)}
+.arch .five path{fill:none;stroke:#5b83a6;stroke-width:3;stroke-linecap:round}
+.arch .icon{fill:none;stroke:#00182c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.arch .out{fill:none;stroke:var(--c);stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
+.arch text{font-size:17px;font-weight:700;text-anchor:middle;fill:#fff}.arch tspan{font-size:15px;font-weight:500}.arch tspan.same{font-size:17px;font-weight:700}
+.arch .left{text-anchor:start}.arch .word{font-size:19px;fill:#00182c}.arch .dim{fill:var(--navy)}
 .chain{display:grid;grid-template-columns:1fr 2.75fr;grid-template-rows:auto 1fr;gap:16px 34px}
 .link{position:relative;padding:14px;border-radius:12px;background:#0a3a61}
 .link h4{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:17px;line-height:1.25;color:#fff}
@@ -138,7 +147,7 @@ header :focus-visible{outline-color:#fff}
 .link .sign{position:static;background:none;padding:0;gap:16px}.link .sign svg{width:84px;height:84px}.link .sign b{font-size:26px;line-height:1.15}
 .dark .says{color:#fff}.says b{display:block}.dark .says{font-size:19px;font-weight:400}.dark .says b{font-size:clamp(22px,2.4vw,31px);margin-bottom:4px}
 .more summary{font-size:19px;color:var(--teal)}
-details{margin-top:18px;font-size:16px}summary{cursor:pointer;font-weight:600;padding:8px 0}details ul{margin:6px 0 0;padding-left:20px;max-width:84ch}details li{margin-bottom:6px}
+details{margin-top:18px;font-size:16px}summary{cursor:pointer;font-weight:600;padding:8px 0}
 .sign{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:12px;padding-right:18px;border-radius:32px;background:rgba(0,30,55,.88);color:#fff}
 .sign svg{width:60px;height:60px;border-radius:50%;background:var(--c);border:3px solid #fff;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .sign b{font-size:20px;line-height:1}
