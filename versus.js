@@ -2,7 +2,7 @@
 /* Place recognition methods on the same photos, then the size of their maps. Data: compare.js, built by drive.compare_page. */
 {
   const METHOD = ["Localization JEPA", "NetVLAD", "CosPlace", "EigenPlaces", "SALAD", "BoQ", "MegaLoc"], SECONDS = 2.2;
-  const MAP = [7.2, 16.38, 8.19, 8.19, 33.79, 49.15, 33.79], DRIVES = COMPARE.drives;                          // MB for 1,000 places
+  const PLACE = [7200, 16384, 8192, 8192, 33792, 49152, 33792], PLACES = 3086, DRIVES = COMPARE.drives;           // bytes of one place, places in the Boreas map
   const TEXT = {
     germany: ["Country road in Germany", "On 4Seasons Localization JEPA is the most accurate of the seven", "4Seasons", 1],
     toronto: ["Winter in Toronto", "On Boreas Localization JEPA is the most accurate of the seven", "Boreas", 0],
@@ -50,6 +50,6 @@
     if (!held) run(e.isIntersecting);
   }, { threshold: .15 }).observe(box);
 
-  const order = METHOD.map((_, m) => m).sort((a, b) => MAP[a] - MAP[b]);
-  $("duel").innerHTML = order.map((m) => `<span class="${m ? "" : "us"}">${METHOD[m]}</span><p class="${m ? "" : "us"}"><i style="--k:${MAP[m] / Math.max(...MAP)}"></i>${MAP[m].toFixed(1)} MB</p>`).join("");
+  const most = Math.max(...PLACE), order = METHOD.map((_, m) => m).sort((a, b) => PLACE[a] - PLACE[b]);
+  $("duel").innerHTML = order.map((m) => `<span class="${m ? "" : "us"}">${METHOD[m]}</span><p class="${m ? "" : "us"}"><i style="--k:${PLACE[m] / most}"></i>${Math.round(PLACE[m] * PLACES / 1e6)} MB <small>${COMPARE.scores[m][0].toFixed(1)}% right</small></p>`).join("");
 }
