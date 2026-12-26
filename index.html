@@ -10,7 +10,7 @@
 <meta property="og:image" content="media/city/cover_live.jpg">
 <link rel="icon" href="media/hcmute.png">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -35,14 +35,14 @@
   <div class="card">
     <div class="wipe" id="wipe">
       <img class="live" alt=""><img class="map" alt="">
-      <span class="tag l"></span><span class="tag r"></span>
+      <span class="tag l">What the car sees now</span><span class="tag r">Found in the map</span>
       <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg><b>Drag to compare</b></i>
       <input type="range" id="wipe-at" min="0" max="100" step="0.1" value="50" aria-label="Move the border between the new image and the map image">
     </div>
-    <dl class="facts" id="wipe-facts"><div><dt>Place</dt><dd></dd></div><div><dt>What you see</dt><dd>A new photo and the map photo it was matched to</dd></div><div><dt>Location error</dt><dd></dd></div></dl>
+    <div class="told" id="wipe-told" aria-live="polite"><small></small><h2></h2><p></p></div>
   </div>
   <div class="scenes" id="wipe-tabs" role="group" aria-label="Scene"></div>
-  <p class="note">Scenes chosen for illustration</p>
+  <p class="note">Scenes chosen for illustration, with the error in Ho Chi Minh City measured against phone GPS</p>
 </section>
 
 <section id="city"><div class="in">
@@ -202,8 +202,8 @@
 </div></footer>
 
 <script src="lib/leaflet.js"></script>
-<script src="data.js?v=3"></script>
-<script src="city.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="data.js?v=4"></script>
+<script src="city.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

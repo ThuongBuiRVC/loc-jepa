@@ -26,13 +26,13 @@ function sign(box, arrow, word, color) {
 /* 1. A new image against the map image that was found for it. `pair` is the position in DATA.pairs. */
 {
   const SCENES = [
-    { name: "City at dusk", live: "New photo after sunset", map: "Map photo in daylight", place: "Phù Đổng Roundabout, Ho Chi Minh City" },
-    { pair: 0, name: "Snow", live: "New photo in January", map: "Map photo in April", place: "Toronto, Boreas dataset" },
-    { pair: 7, name: "Night street", live: "New photo at night", map: "Map photo in daylight", place: "Oxford, RobotCar dataset" },
-    { pair: 9, name: "Dark road", live: "New photo at night", map: "Map photo in daylight", place: "Brisbane, Australia" },
-    { pair: 5, name: "Countryside", live: "New photo with snow", map: "Map photo without snow", place: "Germany, 4Seasons dataset" },
+    { name: "City at dusk", when: "after sunset", map: "in daylight", place: "Phù Đổng Roundabout, Ho Chi Minh City" },
+    { pair: 0, name: "Snow", when: "under snow", map: "in April", place: "Toronto, Boreas dataset" },
+    { pair: 7, name: "Night street", when: "at night", map: "in daylight", place: "Oxford, RobotCar dataset" },
+    { pair: 9, name: "Dark road", when: "in the dark", map: "in daylight", place: "Brisbane, Australia" },
+    { pair: 5, name: "Countryside", when: "with snow on the fields", map: "without snow", place: "Germany, 4Seasons dataset" },
   ];
-  const box = $("wipe"), at = $("wipe-at"), facts = $("wipe-facts").querySelectorAll("dd");
+  const box = $("wipe"), at = $("wipe-at"), [place, title, text] = $("wipe-told").children;
   const pair = (s) => (s.pair === undefined ? CITY.cover : DATA.pairs[s.pair]);
   const move = () => box.style.setProperty("--at", at.value + "%");
   at.oninput = move;
@@ -44,12 +44,12 @@ function sign(box, arrow, word, color) {
     return [thumb, name];
   }), (k) => {
     const s = SCENES[k], p = pair(s);
-    const [live, map] = box.querySelectorAll("img"), [l, r] = box.querySelectorAll(".tag");
-    live.src = p.live; live.alt = `${s.place}, ${s.live}`;
+    const [live, map] = box.querySelectorAll("img");
+    live.src = p.live; live.alt = `${s.place}, ${s.when}`;
     map.src = p.map; map.alt = `${s.place}, ${s.map}`;
-    l.textContent = s.live; r.textContent = s.map;
-    facts[0].textContent = s.place;
-    facts[2].textContent = `${p.error} m compared with ${s.pair === undefined ? "phone GPS" : "the true position"}`;
+    place.textContent = s.place;
+    title.textContent = `The car recognizes this place ${s.when}`;
+    text.textContent = `From its camera photo on the left, the system searched a map recorded ${s.map} and found the photo of the same place on the right, so the car knows where it is with an error of ${p.error} m`;
     at.value = 50; move();
   });
 }
