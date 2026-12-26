@@ -10,14 +10,14 @@
 <meta property="og:image" content="media/city/cover_live.jpg">
 <link rel="icon" href="media/hcmute.png">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
 <div class="top"><div class="in"><span>Faculty of Mechanical Engineering</span><a href="https://hcmute.edu.vn/en">hcmute.edu.vn</a></div></div>
 <nav><div class="in">
   <a class="brand" href="#top"><img src="media/hcmute.png" alt="" width="46" height="46"><span><b>Localization JEPA</b>Ho Chi Minh City University of Technology and Engineering</span></a>
-  <span class="menu"><a href="#city">Route demo</a><a href="#drive">Self-driving</a><a href="#method">Method</a><a href="#clips">Videos</a><a href="#results">Results</a></span>
+  <span class="menu"><a href="#city">Route demo</a><a href="#drive">Self-driving</a><a href="#lane">Position</a><a href="#method">Method</a><a href="#results">Results</a></span>
 </div></nav>
 
 <header id="top">
@@ -27,7 +27,7 @@
     <div><p>The car learns where it is on a recorded route from a single camera, without GPS, and reads the command stored at that place to know whether to turn left, turn right or go straight</p>
       <!-- AUTHORS: <p class="by">Name One, Name Two</p> -->
       <!-- LINKS:   <p class="links"><a href="PAPER_URL">Paper</a><a href="CODE_URL">Code</a></p> -->
-      <p class="go"><a class="btn" href="#city">See it on real streets</a><a class="btn line" href="#clips">Watch the videos</a></p></div>
+      <p class="go"><a class="btn" href="#city">See it on real streets</a><a class="btn line" href="#lane">Watch the videos</a></p></div>
   </div>
 </header>
 
@@ -64,7 +64,7 @@
 
 <section class="dark" id="drive"><div class="in">
   <div class="head"><h2>Telling a driving AI where to turn</h2>
-    <p>A driving AI can keep a car on the road, but the camera image does not say which way the route goes at a junction, so Localization JEPA recognizes the place and sends the command</p></div>
+    <p>The driving AI is <a href="https://github.com/vtnguyen04/neuralPilot">NeuroPilot</a>, which can keep a car on the road, but the camera image does not say which way the route goes at a junction, so Localization JEPA recognizes the place and sends the command</p></div>
 
   <div class="ask">
     <figure><img src="media/junction.jpg" width="960" height="540" alt="Camera image in front of a junction"><svg id="ask-path" viewBox="0 0 960 540" aria-hidden="true"><path/><path/></svg></figure>
@@ -73,25 +73,28 @@
       <div class="orders" id="orders" role="group" aria-label="Command"></div></div>
   </div>
 
-  <h3 class="loop">How the command enters the driving AI</h3>
-  <div class="scroll" tabindex="0" role="region" aria-label="Diagram of the driving AI"><svg class="arch" id="arch" viewBox="0 0 1160 400" role="img" aria-label="The camera image goes to Localization JEPA and to the driving AI. Localization JEPA sends the command. Inside the driving AI an image encoder feeds a decoder that starts from five possible paths, fits them to the road and blends them into one. The command enters all three decoder steps.">
-    <rect class="frame" x="226" y="196" width="700" height="192"/>
-    <g class="feed"><path d="M95 224V84H226M190 285H250M390 285H428M572 285H606M750 285H784M904 285H966M320 344V366H678V346"/></g>
-    <g class="order"><path d="M500 84H596"/><path d="M698 134V170H500V222"/><path d="M698 170H678V222"/><path d="M698 170H844V222"/></g>
-    <g class="tips"><path d="M226 84l-11-6v12zM250 285l-11-6v12zM430 285l-11-6v12zM608 285l-11-6v12zM786 285l-11-6v12zM970 285l-11-6v12zM678 344l-6 11h12z"/></g>
-    <g class="tips order"><path d="M600 84l-11-6v12zM500 228l-6-11h12zM678 228l-6-11h12zM844 228l-6-11h12z"/></g>
-    <svg x="0" y="226" width="190" height="118" viewBox="0 0 960 596"><image href="media/junction.jpg" width="960" height="596" preserveAspectRatio="xMidYMid slice"/></svg>
-    <rect class="jepa" x="230" y="34" width="270" height="100"/>
-    <rect class="said" x="602" y="34" width="192" height="100"/><svg x="612" y="58" width="52" height="52" viewBox="0 0 48 48"><path class="icon" id="arch-icon"/></svg>
-    <g class="part"><rect x="252" y="230" width="138" height="114"/><rect x="432" y="230" width="140" height="114"/><rect x="610" y="230" width="140" height="114"/><rect x="788" y="230" width="116" height="114"/></g>
-    <g class="five"><path d="M500.0 334.0L497.8 328.2L494.1 322.5L489.7 316.8L484.5 311.0L478.9 305.2L472.7 299.5L466.2 293.8L459.2 288.0"/><path d="M500.0 334.0L499.0 328.2L497.2 322.5L495.1 316.8L492.7 311.0L490.1 305.2L487.2 299.5L484.1 293.8L480.8 288.0"/><path d="M500.0 334.0L500.0 328.2L500.0 322.5L500.0 316.8L500.0 311.0L500.0 305.2L500.0 299.5L500.0 293.8L500.0 288.0"/><path d="M500.0 334.0L501.0 328.2L502.8 322.5L504.9 316.8L507.3 311.0L509.9 305.2L512.8 299.5L515.9 293.8L519.2 288.0"/><path d="M500.0 334.0L502.2 328.2L505.9 322.5L510.3 316.8L515.5 311.0L521.1 305.2L527.3 299.5L533.8 293.8L540.8 288.0"/></g>
-    <svg x="970" y="226" width="190" height="118" viewBox="0 0 960 596"><image href="media/junction.jpg" width="960" height="596" preserveAspectRatio="xMidYMid slice"/><path class="out" id="arch-path"/></svg>
-    <text x="95" y="368">Camera image</text><text x="365" y="78">Localization JEPA<tspan x="365" dy="25">recognizes the place</tspan></text>
-    <text class="word" x="724" y="90" id="arch-word"></text><text class="left" x="604" y="24">Command</text>
-    <text class="left" x="252" y="219">Driving AI</text>
-    <text class="dim" x="321" y="282">Image encoder<tspan x="321" dy="23">FastViT</tspan></text><text class="dim" x="502" y="258">Five possible<tspan class="same" x="502" dy="19">paths</tspan></text>
-    <text class="dim" x="680" y="282">Fit them<tspan class="same" x="680" dy="21">to the road</tspan></text><text class="dim" x="846" y="282">Blend<tspan class="same" x="846" dy="21">into one</tspan></text>
-    <text x="1065" y="368">Path to steer along</text>
+  <h3 class="loop">How the command enters NeuroPilot, the driving AI</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="Diagram of NeuroPilot"><svg class="arch" id="arch" viewBox="0 0 1160 500" role="img" aria-label="The camera image goes to Localization JEPA and to NeuroPilot. Localization JEPA sends the command. Inside NeuroPilot the FastViT encoder makes image features from fine to coarse. The trajectory head starts from five candidate paths, passes them through three attention layers and two refinement steps that look at the road features, then scores and blends them into one path. The command enters the candidate paths, the road features and the scoring. A second branch detects objects and is not used in this drive.">
+    <rect class="frame" x="172" y="124" width="822" height="368"/><rect class="head" x="418" y="166" width="564" height="222"/>
+    <g class="feed"><path d="M75 210V62H172M150 262H180M392 262H428M400 262V353H574M556 262H570M698 262H712M838 262H846M638 334V310M778 334V310M907 334V310M314 306V441H428M556 441H582"/></g>
+    <g class="order"><path class="under" d="M974 188V353H970"/><path d="M400 62H424M492 104V206M492 188H974V353H972M907 188V206"/></g>
+    <g class="tips"><path d="M178 62l-11-6v12zM186 262l-11-6v12zM434 262l-11-6v12zM580 353l-11-6v12zM576 262l-11-6v12zM718 262l-11-6v12zM852 262l-11-6v12zM638 304l-6 11h12zM778 304l-6 11h12zM907 304l-6 11h12zM434 441l-11-6v12zM588 441l-11-6v12zM1010 262l-11-6v12z"/></g>
+    <g class="feed"><path d="M966 262H1004"/></g>
+    <g class="tips order"><path d="M430 62l-11-6v12zM492 212l-6-11h12zM907 212l-6-11h12zM966 353l11-6v12z"/></g>
+    <svg x="0" y="214" width="150" height="96" viewBox="0 0 960 596"><image href="media/junction.jpg" width="960" height="596" preserveAspectRatio="xMidYMid slice"/></svg>
+    <rect class="jepa" x="178" y="20" width="222" height="84"/><rect class="said" x="430" y="20" width="180" height="84"/><svg x="438" y="38" width="48" height="48" viewBox="0 0 48 48"><path class="icon" id="arch-icon"/></svg>
+    <g class="slab"><path class="top" d="M192 196.0l12 -12h10l-12 12z"/><path class="side" d="M202 196.0l12 -12v132l-12 12z"/><rect x="192" y="196.0" width="10" height="132"/><path class="top" d="M232 213.0l12 -12h18l-12 12z"/><path class="side" d="M250 213.0l12 -12v98l-12 12z"/><rect x="232" y="213.0" width="18" height="98"/><path class="top" d="M280 229.0l12 -12h28l-12 12z"/><path class="side" d="M308 229.0l12 -12v66l-12 12z"/><rect x="280" y="229.0" width="28" height="66"/><path class="top" d="M338 243.0l12 -12h40l-12 12z"/><path class="side" d="M378 243.0l12 -12v38l-12 12z"/><rect x="338" y="243.0" width="40" height="38"/></g>
+    <g class="part"><rect x="434" y="214" width="122" height="96"/><rect x="590" y="202" width="112" height="90"/><rect x="584" y="208" width="112" height="90"/><rect x="578" y="214" width="112" height="90"/><rect x="724" y="208" width="112" height="90"/><rect x="718" y="214" width="112" height="90"/><rect x="850" y="214" width="116" height="90"/><rect x="580" y="334" width="386" height="38"/></g>
+    <g class="spare"><rect x="434" y="410" width="122" height="62"/><rect x="588" y="410" width="160" height="62"/></g>
+    <g class="five"><path d="M492.0 302.0L489.2 295.0L484.7 288.0L479.1 281.0L472.7 274.0L465.6 267.0L457.9 260.0L449.7 253.0L441.0 246.0"/><path d="M492.0 302.0L490.7 295.0L488.6 288.0L485.9 281.0L482.9 274.0L479.6 267.0L476.0 260.0L472.1 253.0L468.0 246.0"/><path d="M492.0 302.0L492.0 295.0L492.0 288.0L492.0 281.0L492.0 274.0L492.0 267.0L492.0 260.0L492.0 253.0L492.0 246.0"/><path d="M492.0 302.0L493.3 295.0L495.4 288.0L498.1 281.0L501.1 274.0L504.4 267.0L508.0 260.0L511.9 253.0L516.0 246.0"/><path d="M492.0 302.0L494.8 295.0L499.3 288.0L504.9 281.0L511.3 274.0L518.4 267.0L526.1 260.0L534.3 253.0L543.0 246.0"/></g><g class="bars"><rect x="872" y="284" width="10" height="8"/><rect x="887" y="278" width="10" height="14"/><rect x="902" y="258" width="10" height="34"/><rect x="917" y="282" width="10" height="10"/><rect x="932" y="286" width="10" height="6"/></g>
+    <svg x="1010" y="214" width="150" height="96" viewBox="0 0 960 596"><image href="media/junction.jpg" width="960" height="596" preserveAspectRatio="xMidYMid slice"/><path class="out" id="arch-path"/></svg>
+    <text x="75" y="333">Camera image</text><text x="1085" y="333">Path to</text><text x="1085" y="353">steer along</text>
+    <text x="289" y="57">Localization JEPA<tspan x="289" dy="23">recognizes the place</tspan></text><text class="word" x="548" y="69" id="arch-word"></text><text class="left" x="626" y="68">Command</text>
+    <text class="left big" x="188" y="154">NeuroPilot</text><text class="left" x="434" y="379">Trajectory head</text>
+    <text class="left" x="188" y="362">FastViT</text><text class="left" x="188" y="382"><tspan>image encoder</tspan></text>
+    <text class="dim" x="495" y="233">Five paths</text><text class="dim" x="634" y="265">Attention</text><text class="dim" x="774" y="256">Refine on<tspan class="same" x="774" dy="20">the road</tspan></text>
+    <text class="dim" x="908" y="234">Score, blend</text><text class="dim" x="773" y="359">Road features</text>
+    <text x="495" y="447">PANet</text><text x="668" y="447">Object detection</text><text class="left" x="764" y="447"><tspan>not used in this drive</tspan></text>
   </svg></div>
 
   <h3 class="loop">Both working together on a 1.5&nbsp;km drive in the simulator</h3>
@@ -124,12 +127,16 @@
   <p class="note">Recall@1 at 2.5&nbsp;m, same temporal observer for every method. The saving is in the map: Localization JEPA has the largest network weights of the four, 1.2&nbsp;GB.</p>
 </div></section>
 
-<section class="in" id="clips">
-  <div class="head"><h2>Real streets, from Toronto to Ho Chi Minh City</h2>
-    <p>These clips show the full system, which finds the place and then measures the car's offset from the map image</p></div>
-  <div class="player"><video id="clip" controls muted loop playsinline preload="none"></video>
-    <div class="list" id="clip-list" role="group" aria-label="Videos"></div></div>
-  <p class="cap" id="clip-text"></p>
+<section class="in" id="lane">
+  <div class="head"><h2>Then it measures where the car is on the road</h2>
+    <p>Once the place is found, Localization JEPA compares the camera image with the stored photo of that place, and the difference between the two views tells where the car stands</p></div>
+  <div class="lane">
+    <figure><video id="lane-film" muted loop playsinline preload="none" poster="media/lane.jpg" aria-label="Winter drive in Toronto with the route of the map drive painted on the road"></video><button class="btn" id="lane-go" type="button">Play</button></figure>
+    <div class="top"><canvas id="lane-top" role="img" aria-label="The car from above, the measured position over the true position"></canvas></div>
+  </div>
+  <ul class="key3"><li><i class="k1"></i>Car measured by Localization JEPA</li><li><i class="k2"></i>Where the car really was</li><li><i class="k3"></i>Route driven when the map was recorded</li></ul>
+  <p class="says">In this minute in Toronto the two cars are typically 15&nbsp;cm apart, about the length of a phone, even with snow on the ground and water on the lens</p>
+  <p class="note">Example from the Boreas dataset, film brightened for display, scores for all drives under <a href="#results">Results</a></p>
 </section>
 
 <section class="tint" id="method"><div class="in">
@@ -210,11 +217,13 @@
 </div></footer>
 
 <script src="lib/leaflet.js"></script>
-<script src="data.js?v=9"></script>
-<script src="city.js?v=9"></script>
-<script src="bench.js?v=9"></script>
-<script src="pilot.js?v=9"></script>
-<script src="app.js?v=9"></script>
-<script src="ride.js?v=9"></script>
+<script src="data.js?v=10"></script>
+<script src="city.js?v=10"></script>
+<script src="bench.js?v=10"></script>
+<script src="pilot.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script src="ride.js?v=10"></script>
+<script src="lane.js?v=10"></script>
+<script src="top.js?v=10"></script>
 </body>
 </html>

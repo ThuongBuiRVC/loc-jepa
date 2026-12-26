@@ -92,27 +92,3 @@ function sign(box, arrow, word, color) {
   $("squares").innerHTML = SIZE.map(([name, kb, boreas, four], k) =>
     `<div class="${k === 0 ? "us" : k === 3 ? "big" : ""}"><i style="--k:${Math.sqrt(kb).toFixed(2)}"></i><b>${kb.toFixed(1)} kB</b><p><strong>${name}</strong>Boreas ${boreas.toFixed(1)}%<br>4Seasons ${four.toFixed(1)}%</p></div>`).join("");
 }
-
-/* 6. Videos. Add a clip by adding a line and media/NAME.mp4 with media/NAME.jpg. */
-{
-  const CLIPS = [
-    ["boreas", "Toronto in winter", "Boreas dataset", "Snow lies at the roadside and water covers the lens, while the map was recorded in April"],
-    ["brisbane", "Brisbane at dusk", "Brisbane dataset", "The car drives at dusk with a daytime map, and this clip adds a motion filter that the scores below do not use"],
-    ["hcmc_1", "Ton Duc Thang", "Ho Chi Minh City", "Without any tuning on this city, 97% of the phone images are placed within 5 m; this demonstration compares two drives of the same day and phone against a 3D reconstruction from the same images, so it is not a benchmark"],
-    ["hcmc_2", "Le Thi Rieng", "Ho Chi Minh City", "On this harder street 81% of the images are placed within 5 m and some places are wrong; this demonstration compares two drives of the same day and phone against a 3D reconstruction from the same images, so it is not a benchmark"],
-    ["hugsim", "Rebuilt scenes", "HUGSIM", "A virtual camera weaves up to 1.5 m to either side through 29 real drives rebuilt as 3D scenes, and all 4,291 images were placed within 5 m in this easy test, where map and test share the same light and parked cars"],
-  ];
-  const video = $("clip");
-  let first = true;
-  choose($("clip-list"), CLIPS.map(([file, title, place]) => {
-    const i = new Image(), s = document.createElement("span"), p = document.createElement("small");
-    i.src = `media/${file}.jpg`; i.alt = ""; i.loading = "lazy"; p.textContent = place; s.append(title, p);
-    return [i, s];
-  }), (k) => {
-    const [file, title, place, text] = CLIPS[k];
-    video.poster = `media/${file}.jpg`; video.src = `media/${file}.mp4`;
-    $("clip-text").replaceChildren(Object.assign(document.createElement("b"), { textContent: `${title}, ${place}` }), text);
-    if (!first) video.play().catch(() => {});
-    first = false;
-  });
-}
