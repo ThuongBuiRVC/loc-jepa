@@ -10,14 +10,14 @@
 <meta property="og:image" content="media/city/cover_live.jpg">
 <link rel="icon" href="media/hcmute.png">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
 <div class="top"><div class="in"><span>Faculty of Mechanical Engineering</span><a href="https://hcmute.edu.vn/en">hcmute.edu.vn</a></div></div>
 <nav><div class="in">
   <a class="brand" href="#top"><img src="media/hcmute.png" alt="" width="46" height="46"><span><b>Localization JEPA</b>Ho Chi Minh City University of Technology and Engineering</span></a>
-  <span class="menu"><a href="#city">City demo</a><a href="#drive">Self-driving</a><a href="#method">Method</a><a href="#clips">Videos</a><a href="#results">Results</a></span>
+  <span class="menu"><a href="#city">Route demo</a><a href="#drive">Self-driving</a><a href="#method">Method</a><a href="#clips">Videos</a><a href="#results">Results</a></span>
 </div></nav>
 
 <header id="top">
@@ -27,7 +27,7 @@
     <div><p>The car learns where it is on a recorded route from a single camera, without GPS, and reads the command stored at that place to know whether to turn left, turn right or go straight</p>
       <!-- AUTHORS: <p class="by">Name One, Name Two</p> -->
       <!-- LINKS:   <p class="links"><a href="PAPER_URL">Paper</a><a href="CODE_URL">Code</a></p> -->
-      <p class="go"><a class="btn" href="#city">Try the city demo</a><a class="btn line" href="#clips">Watch the videos</a></p></div>
+      <p class="go"><a class="btn" href="#city">See it on real streets</a><a class="btn line" href="#clips">Watch the videos</a></p></div>
   </div>
 </header>
 
@@ -41,66 +41,60 @@
     </div>
     <div class="told" id="wipe-told" aria-live="polite"><small></small><h2></h2><p></p></div>
   </div>
+  <div class="groups" id="wipe-groups" role="group" aria-label="Group of scenes"></div>
   <div class="scenes" id="wipe-tabs" role="group" aria-label="Scene"></div>
-  <p class="note">Scenes chosen for illustration, with the error in Ho Chi Minh City measured against phone GPS</p>
+  <p class="note">Example scenes, the full scores are under <a href="#results">Results</a></p>
 </section>
 
 <section id="city"><div class="in">
-  <div class="head"><h2>From a street map to a driving command</h2>
-    <p>Pick a route in the city center, watch the first pass store a photo and its command every 5 to 10&nbsp;m, then let a later pass look up each new photo and read the command back</p></div>
-  <ol class="steps" id="steps">
-    <li><button type="button"><i>1</i><span><b>Choose a route</b>on the street map</span></button></li>
-    <li><button type="button"><i>2</i><span><b>First pass</b>photo, encode, add command</span></button></li>
-    <li><button type="button"><i>3</i><span><b>Second pass</b>photo, search, read command</span></button></li>
-  </ol>
-  <div class="desk">
-    <div class="mapbox"><div id="map" role="application" aria-label="Street map with the recorded routes"></div>
-      <p class="key"><span style="--c:#1f8fe0">Turn left</span><span style="--c:#e2482d">Turn right</span><span style="--c:#2f9e44">Go straight</span><span class="spot" style="--c:#0f5bff">Localization JEPA</span><span class="spot" style="--c:#0b2f4a">GPS</span></p></div>
-    <div class="stage">
-      <div data-step="0"><div class="routes" id="routes" role="group" aria-label="Route"></div></div>
-      <div data-step="1" hidden>
-        <figure class="shot"><img id="teach-photo" alt="Map photo from the first pass" width="640" height="480"><div class="sign" id="teach-sign"><svg viewBox="0 0 48 48" aria-hidden="true"><path/></svg><b></b></div></figure>
-        <dl class="tally"><div><dt>Photos stored</dt><dd id="teach-n"></dd></div><div><dt>Map size</dt><dd id="teach-kb"></dd></div><div><dt>Route covered</dt><dd id="teach-m"></dd></div></dl>
-      </div>
-      <div data-step="2" hidden>
-        <div class="duo"><figure class="shot"><img id="live-photo" alt="Photo of the second pass" width="640" height="480"><div class="sign" id="live-sign"><svg viewBox="0 0 48 48" aria-hidden="true"><path/></svg><b></b></div><figcaption id="live-cap"></figcaption></figure>
-        <figure class="shot"><img id="found-photo" alt="Map photo Localization JEPA found" width="640" height="480"><figcaption>Found in the map (first pass)</figcaption></figure></div>
-        <p class="verdict" id="verdict"></p>
-      </div>
-      <div class="run"><button class="btn" id="city-go" type="button"></button>
-        <input type="range" id="city-at" min="0" value="0" step="1" aria-label="Photo along the route"></div>
-    </div>
+  <div class="head"><h2>Drive a route once, and the car knows the way</h2>
+    <p>On the first drive the car stores a photo and a driving command every few meters, and on a later drive it recognizes each place by camera and reads the command back, without GPS</p></div>
+  <div class="places" id="places" role="group" aria-label="Place"></div>
+  <div class="ride">
+    <figure class="now"><img id="ride-live" alt=""><span class="tag l" id="ride-tag"></span>
+      <div class="sign" id="ride-sign"><svg viewBox="0 0 48 48" aria-hidden="true"><path/></svg><b></b></div></figure>
+    <figure class="was" id="ride-was"><img id="ride-map" alt=""><span class="tag l">Place it recognizes</span><b id="ride-ok"></b><p><b id="ride-n"></b>places stored</p></figure>
+    <div class="way"><div id="map" role="application" aria-label="Street map with the route"></div><svg id="way" role="img" aria-label="The route from above"></svg></div>
   </div>
-  <p class="note">The results were computed beforehand with the same settings as the benchmarks, with no tuning for this city; the page replays them. Photos are from KartaView, two passes on 12&nbsp;June 2024, 1 to 5 hours apart. Five routes are offered because a route needs photos from two passes.</p>
-  <div class="scroll"><table class="wide">
-    <caption>All five routes, scored against phone GPS</caption>
-    <thead><tr><th>Route</th><th class="l">Second pass</th><th>Length<small>m</small></th><th>Photos<small>map / new</small></th><th>Within 25 m<small>% of photos</small></th><th>Right command<small>% of photos</small></th><th>Turns<small>right / all</small></th></tr></thead>
-    <tbody id="city-table"></tbody></table></div>
-  <p class="note">Phone GPS is itself off by about 5 to 15&nbsp;m between the tall buildings, which also shifts the start of a command. For the evening drive, the archive had stored some 50-photo videos back to front. We restored their order by matching photos with LightGlue, independently of Localization JEPA, and cut the evening routes to the videos whose order was clear.</p>
+  <div class="run"><button class="btn" id="ride-go" type="button"></button>
+    <input type="range" id="ride-at" min="0" value="0" step="1" aria-label="Position in the two drives"></div>
+  <p class="says" id="ride-says"></p>
+  <p class="note" id="ride-note"></p>
 </div></section>
 
 <section class="dark" id="drive"><div class="in">
-  <div class="head"><h2>In simulation, it drove 1.5&nbsp;km on its own commands</h2>
-    <p>The map was recorded at clear noon and the test drive ran under heavy cloud, with Localization JEPA supplying every command while a separate driving model steered from the camera image</p></div>
+  <div class="head"><h2>Telling a driving AI where to turn</h2>
+    <p>A driving AI can keep a car on the road, but the camera image does not say which way the route goes at a junction, so Localization JEPA recognizes the place and sends the command</p></div>
+
+  <div class="ask">
+    <figure><img src="media/junction.jpg" width="960" height="540" alt="Camera image in front of a junction"><svg id="ask-path" viewBox="0 0 960 540" aria-hidden="true"><path/><path/></svg></figure>
+    <div><h3>Same image, three commands</h3>
+      <p>Choose a command and see the path the driving AI plans</p>
+      <div class="orders" id="orders" role="group" aria-label="Command"></div></div>
+  </div>
+
+  <h3 class="loop">Both working together on a 1.5&nbsp;km drive in the simulator</h3>
   <div class="tabs" id="drive-tabs" role="group" aria-label="Drive"></div>
-  <div class="cab">
-    <figure class="cam"><canvas id="cam" width="853" height="444" role="img" aria-label="Onboard camera with the path planned by the driving model"></canvas>
-      <div class="sign" id="sign"><svg viewBox="0 0 48 48" aria-hidden="true"><path/></svg><b></b></div>
-      <figcaption>Onboard camera, dots show the planned path</figcaption></figure>
-    <figure class="ref"><canvas id="ref" width="427" height="215" role="img" aria-label="Map image chosen by Localization JEPA"></canvas>
-      <figcaption>Map image Localization JEPA chose</figcaption></figure>
-    <figure class="plan"><svg id="plan" role="img" aria-label="The route from above with the estimated and true position"></svg>
-      <figcaption><span class="dot"></span>Estimate <span class="ring"></span>True position</figcaption></figure>
+  <div class="chain">
+    <div class="link one"><h4><i>1</i>Localization JEPA finds the place</h4>
+      <div class="spot"><canvas id="ref" width="427" height="215" role="img" aria-label="Map image chosen by Localization JEPA"></canvas><svg id="plan" role="img" aria-label="The route from above with the position of the car"></svg></div></div>
+    <div class="link two"><h4><i>2</i>It sends the command</h4>
+      <div class="sign" id="sign"><svg viewBox="0 0 48 48" aria-hidden="true"><path/></svg><b></b></div></div>
+    <div class="link last"><h4><i>3</i>The driving AI plans the path and steers</h4>
+      <div class="view"><canvas id="cam" width="853" height="444" role="img" aria-label="Onboard camera with the path planned by the driving AI"></canvas><button id="play" type="button">Play</button></div></div>
   </div>
-  <div class="deck">
-    <button id="play" type="button">Play</button>
-    <div class="track"><div id="track" aria-hidden="true"></div><input type="range" id="seek" min="0" value="0" step="1" aria-label="Position in the drive"></div>
-    <output id="read"></output>
-  </div>
-  <div class="jump" id="jump" role="group" aria-label="Junctions"></div>
-  <dl class="stats" id="stats"></dl>
-  <p class="note" id="drive-note">In the one failure the command was correct and the position error stayed below 3&nbsp;m. The car drifted 4&nbsp;m from the route during the turn and was put back behind the junction. It also drove about 170&nbsp;m in the neighboring lane, which the 4&nbsp;m limit counts as passed. One route, one weather, one run, in the CARLA simulator. No other traffic, and traffic lights were ignored. The driving model was trained in the same town. Vehicle speed came from the simulator, as a wheel encoder would give it. Shown at four times real speed.</p>
-  <video id="film" muted playsinline preload="auto"></video>
+  <p class="says" id="drive-says"></p>
+  <details><summary>How the test was run</summary>
+    <ul>
+      <li>The driving AI is neuralPilot with 17 million weights, it takes one camera image and one command and returns a path, and we trained it on images of the same simulated town</li>
+      <li>The map was recorded at clear noon and the test drive ran under heavy cloud, once, on one route in the CARLA simulator</li>
+      <li>There was no other traffic, and traffic lights were ignored</li>
+      <li>The command was right 97.5% of the time, and the median position error was 1.5&nbsp;m</li>
+      <li>At the second junction the command was right, but the driving AI drifted 4&nbsp;m off the route and the car was put back behind the junction</li>
+      <li>For about 170&nbsp;m the car used the neighboring lane, which the 4&nbsp;m limit counts as passed</li>
+      <li>Vehicle speed came from the simulator, as a wheel encoder would give it, and the replay runs at four times real speed</li>
+    </ul></details>
+  <video id="film" muted loop playsinline preload="auto"></video>
 </div></section>
 
 <section class="in" id="night">
@@ -152,7 +146,7 @@
   <div class="head"><h2>Benchmarks</h2>
     <p>At 2.5&nbsp;m Localization JEPA is above both single-vector methods and close to MegaLoc with LightGlue, while BoQ is better at 25&nbsp;m, mostly because of the Brisbane night drive</p></div>
   <div class="scroll"><table>
-    <caption>Finding the place: Recall@1 in %</caption>
+    <caption>Photos for which the right place was found, in %</caption>
     <thead><tr><th>Method</th><th>Boreas<small>2.5 m, 27 drives</small></th><th>4Seasons<small>2.5 m, 16 drives</small></th><th>Oxford<small>25 m, 1 drive</small></th><th>Brisbane<small>25 m, 5 drives</small></th></tr></thead>
     <tbody>
       <tr><th>BoQ</th><td>88.44</td><td>84.27</td><td><b>98.72</b></td><td><b>96.02</b></td></tr>
@@ -162,6 +156,7 @@
     </tbody></table></div>
   <p class="note">Every method uses the same temporal observer. Its settings were chosen in CARLA for Localization JEPA and reused for the others. Boreas is scored at 2 images per second.</p>
 
+  <details class="more"><summary>More results: turn commands and exact position</summary>
   <div class="scroll"><table>
     <caption>Giving the command: turns with the right command in most of their images</caption>
     <thead><tr><th>Method</th><th>Boreas</th><th>4Seasons</th><th>Oxford</th><th>Brisbane</th></tr></thead>
@@ -183,6 +178,7 @@
       <tr><th>LightGlue</th><td><b>11.8</b></td><td><b>7.1</b></td><td><b>0.13</b></td><td><b>70.37</b></td></tr>
     </tbody></table></div>
   <p class="note">Both methods use the map image chosen by Localization JEPA. One Boreas drive in the opposite direction, where both score 0%, is left out. With it the shares are 62.12 and 68.03.</p>
+  </details>
 </section>
 
 <section class="in" id="limits">
@@ -202,8 +198,11 @@
 </div></footer>
 
 <script src="lib/leaflet.js"></script>
-<script src="data.js?v=4"></script>
-<script src="city.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="data.js?v=7"></script>
+<script src="city.js?v=7"></script>
+<script src="bench.js?v=7"></script>
+<script src="pilot.js?v=7"></script>
+<script src="app.js?v=7"></script>
+<script src="ride.js?v=7"></script>
 </body>
 </html>
