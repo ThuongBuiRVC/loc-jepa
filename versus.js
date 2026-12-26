@@ -4,9 +4,9 @@
   const METHOD = ["Localization JEPA", "NetVLAD", "CosPlace", "EigenPlaces", "SALAD", "BoQ", "MegaLoc"], SECONDS = 2.2;
   const MAP = [7.2, 16.38, 8.19, 8.19, 33.79, 49.15, 33.79], DRIVES = COMPARE.drives;                          // MB for 1,000 places
   const TEXT = {
-    germany: ["Country road in Germany", "On this road Localization JEPA is right in 93% of the photos and the next best method in 76%"],
-    toronto: ["Winter in Toronto", "In falling snow Localization JEPA is right in 93% of the photos and the next best method in 85%"],
-    brisbane: ["Night in Brisbane", "At night with few street lights BoQ, SALAD and MegaLoc do better, while on the other four drives of this road Localization JEPA is right in 98% of the photos"],
+    germany: ["Country road in Germany", "On this country road Localization JEPA is the most accurate"],
+    toronto: ["Winter in Toronto", "In falling snow Localization JEPA is the most accurate"],
+    brisbane: ["Night in Brisbane", "At night with few street lights BoQ is the most accurate"],
   };
   const at = $("versus-at"), go = $("versus-go"), box = $("versus");
   const cells = METHOD.map((name, m) => {
@@ -39,7 +39,7 @@
     now = DRIVES[n];
     at.value = now.live.findIndex((_, k) => new Set(now.off.map((r) => r[k] < now.near)).size > 1);          // the first photo on which the methods disagree
     if (seen) show();
-    $("versus-over").textContent = `Right place within ${now.near} m of the car`;
+    $("versus-over").textContent = `Right place within ${now.near}\u00a0m of the car`;
     $("versus-bars").innerHTML = METHOD.map((name, m) => `<span class="${m ? "" : "us"}">${name}</span><i style="--k:${now.right[m] / 100}"><b>${now.right[m] < 1 ? now.right[m].toFixed(1) : Math.round(now.right[m])}%</b></i>`).join("");
     $("versus-says").textContent = TEXT[now.name][1];
     if (timer) run(true);
