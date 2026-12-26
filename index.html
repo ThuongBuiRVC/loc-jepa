@@ -10,7 +10,7 @@
 <meta property="og:image" content="media/city/cover_live.jpg">
 <link rel="icon" href="media/hcmute.png">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
 
@@ -188,12 +188,14 @@
     <thead><tr><th rowspan="2">Method</th><th colspan="4">4Seasons<small>16 drives</small></th><th colspan="4">Boreas<small>29 drives</small></th></tr>
       <tr><th>Ahead<small>error, cm</small></th><th>Sideways<small>error, cm</small></th><th>Heading<small>error, °</small></th><th>Within 25 cm, 2°<small>% of photos</small></th><th>Ahead<small>error, cm</small></th><th>Sideways<small>error, cm</small></th><th>Heading<small>error, °</small></th><th>Within 25 cm, 2°<small>% of photos</small></th></tr></thead>
     <tbody>
-      <tr class="us"><th>Localization JEPA</th><td><b>17.7</b></td><td><b>12.7</b></td><td>0.31</td><td><b>52.94</b></td><td>13.0</td><td>8.0</td><td>0.20</td><td>64.26</td></tr>
+      <tr class="us"><th>Localization JEPA</th><td>17.7</td><td>12.7</td><td>0.31</td><td>52.94</td><td>13.0</td><td>8.0</td><td>0.20</td><td>64.26</td></tr>
       <tr><th>SIFT</th><td>60.5</td><td>25.1</td><td>0.49</td><td>22.41</td><td>25.3</td><td>14.9</td><td>0.24</td><td>48.05</td></tr>
+      <tr><th>DISK + LightGlue</th><td>21.6</td><td>13.1</td><td>0.21</td><td>52.06</td><td>11.0</td><td><b>5.9</b></td><td><b>0.11</b></td><td>73.22</td></tr>
       <tr><th>ALIKED + LightGlue</th><td>28.2</td><td>16.6</td><td>0.22</td><td>42.75</td><td>13.8</td><td>7.9</td><td>0.14</td><td>68.89</td></tr>
-      <tr><th>SuperPoint + LightGlue</th><td>23.2</td><td>13.9</td><td><b>0.21</b></td><td>46.81</td><td><b>11.8</b></td><td><b>7.1</b></td><td><b>0.13</b></td><td><b>70.37</b></td></tr>
+      <tr><th>LoFTR</th><td><b>16.5</b></td><td><b>10.3</b></td><td><b>0.18</b></td><td><b>58.39</b></td><td><b>10.3</b></td><td><b>5.9</b></td><td><b>0.11</b></td><td><b>75.82</b></td></tr>
+      <tr><th>SuperPoint + LightGlue</th><td>23.2</td><td>13.9</td><td>0.21</td><td>46.81</td><td>11.8</td><td>7.1</td><td>0.13</td><td>70.37</td></tr>
     </tbody></table></div>
-  <p class="note">Every method starts from the same photos, the ones found by Localization JEPA. Errors are the median of each drive, averaged over the drives. One Boreas drive in the opposite direction is left out.</p>
+  <p class="note">LoFTR is the most accurate here. Localization JEPA needs no separate matching model, because it reuses the V-JEPA features that found the place. Every method starts from the photos found by Localization JEPA. Errors are the median of each drive, averaged over the drives. One Boreas drive in the opposite direction is left out.</p>
 </section>
 
 <section class="in" id="limits">
@@ -209,17 +211,17 @@
 </div></footer>
 
 <script src="lib/leaflet.js"></script>
-<script src="data.js?v=26"></script>
-<script src="city.js?v=26"></script>
-<script src="bench.js?v=26"></script>
-<script src="pilot.js?v=26"></script>
-<script src="app.js?v=26"></script>
-<script src="ride.js?v=26"></script>
-<script src="lane.js?v=26"></script>
-<script src="top.js?v=26"></script>
-<script src="compare.js?v=26"></script>
-<script src="versus.js?v=26"></script>
-<script src="method.js?v=26"></script>
-<script src="stage.js?v=26"></script>
+<script src="data.js?v=27"></script>
+<script src="city.js?v=27"></script>
+<script src="bench.js?v=27"></script>
+<script src="pilot.js?v=27"></script>
+<script src="app.js?v=27"></script>
+<script src="ride.js?v=27"></script>
+<script src="lane.js?v=27"></script>
+<script src="top.js?v=27"></script>
+<script src="compare.js?v=27"></script>
+<script src="versus.js?v=27"></script>
+<script src="method.js?v=27"></script>
+<script src="stage.js?v=27"></script>
 </body>
 </html>
