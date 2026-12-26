@@ -10,7 +10,7 @@
 <meta property="og:image" content="media/city/cover_live.jpg">
 <link rel="icon" href="media/hcmute.png">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -112,12 +112,18 @@
   <video id="film" muted loop playsinline preload="auto"></video>
 </div></section>
 
-<section class="in" id="night">
-  <div class="head"><h2>How the sequence corrects a misleading night image</h2>
-    <p>At night the best match for a single image is sometimes on another street, so Localization JEPA also checks whether the car could have moved there since the last image</p></div>
-  <div class="tabs" id="night-tabs" role="group" aria-label="Dataset"></div>
-  <div class="scroll" tabindex="0" role="region" aria-label="Six moments of a night drive"><div class="strip" id="strip"></div></div>
-  <p class="note">Distances are to the true position; up to 25&nbsp;m counts as correct. These two stretches were chosen because the sequence is right throughout. Over the whole Brisbane night drive, it raises the share of correct images from 26% to 68%. BoQ reaches 86% there.</p>
+<section class="in" id="compare">
+  <div class="head"><h2>The same photo, answered by four methods</h2>
+    <p>Every method looks for the camera photo in the same map, and the best answer is the map photo taken closest to the car</p></div>
+  <div class="tabs" id="versus-tabs" role="group" aria-label="Drive"></div>
+  <div class="versus" id="versus">
+    <div class="asked"><figure><img id="versus-live" alt="Camera photo"><span class="tag l">Camera photo</span></figure>
+      <div class="over"><h3 id="versus-over"></h3><div class="bars" id="versus-bars"></div></div></div>
+  </div>
+  <div class="run"><button class="btn" id="versus-go" type="button">Play</button>
+    <input type="range" id="versus-at" min="0" max="23" value="0" step="1" aria-label="Photo along the drive"></div>
+  <p class="says" id="versus-says"></p>
+  <p class="note">The 24 photos are spread evenly over the longest drive in Toronto and in Germany, and over the Brisbane night drive, where the methods differ most. All four methods use the same temporal observer. The averages over all drives are under <a href="#results">Results</a>.</p>
 </section>
 
 <section class="tint" id="size"><div class="in">
@@ -217,13 +223,15 @@
 </div></footer>
 
 <script src="lib/leaflet.js"></script>
-<script src="data.js?v=10"></script>
-<script src="city.js?v=10"></script>
-<script src="bench.js?v=10"></script>
-<script src="pilot.js?v=10"></script>
-<script src="app.js?v=10"></script>
-<script src="ride.js?v=10"></script>
-<script src="lane.js?v=10"></script>
-<script src="top.js?v=10"></script>
+<script src="data.js?v=11"></script>
+<script src="city.js?v=11"></script>
+<script src="bench.js?v=11"></script>
+<script src="pilot.js?v=11"></script>
+<script src="app.js?v=11"></script>
+<script src="ride.js?v=11"></script>
+<script src="lane.js?v=11"></script>
+<script src="top.js?v=11"></script>
+<script src="compare.js?v=11"></script>
+<script src="versus.js?v=11"></script>
 </body>
 </html>

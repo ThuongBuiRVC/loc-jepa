@@ -70,22 +70,6 @@ function sign(box, arrow, word, color) {
   });
 }
 
-/* 4. Night strips: single image against sequence. */
-{
-  const NEAR = 25, off = (e) => (e >= 1000 ? `${(e / 1000).toFixed(1)} km off` : `${Math.round(e)} m off`);
-  const cell = (src, text, kind, alt) => {
-    const f = document.createElement("figure"), i = new Image(), s = document.createElement("span");
-    i.src = src; i.alt = alt; i.loading = "lazy"; s.textContent = text; f.className = kind; f.append(i, s); return f;
-  };
-  const head = (text) => Object.assign(document.createElement("b"), { textContent: text });
-  choose($("night-tabs"), DATA.nights.map((n) => n.dataset), (k) => {
-    const n = DATA.nights[k];
-    const row = (title, items) => [head(title), ...items.map((v) => cell(v.image, off(v.error), v.error < NEAR ? "ok" : "no", `Map image, ${off(v.error)}`))];
-    $("strip").replaceChildren(head("Live image"), ...n.live.map((src, i) => cell(src, `${Math.round(n.time[i])} s`, "", `Live image at ${Math.round(n.time[i])} s`)),
-      ...row("Best match for one image", n.single), ...row("With the sequence", n.seq));
-  });
-}
-
 /* 5. Map memory. The side of a square is the root of its size, so its area is to scale. */
 {
   const SIZE = [["Localization JEPA", 7.2, 92.28, 88.71], ["MegaLoc", 33.79, 86.16, 78.03], ["BoQ", 49.15, 88.44, 84.27], ["MegaLoc + LightGlue", 566.28, 93.11, 89.11]];
