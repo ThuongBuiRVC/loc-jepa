@@ -15,7 +15,7 @@
     return { title, small, folder: `city/${name}`, geo: true, turns: true, line: r.line, command: r.command, live: r.true.map((_, n) => n), found: r.found, given: r.given, wanted: r.wanted,
       stored: r.places.map((s) => [r.line[Math.min(s, r.line.length - 1)], r.command[s]]), off: r.found.map((f, n) => Math.abs(r.places[f] - r.true[n])),
       says: `The car recognized the right place in ${right} of ${r.true.length} photos and had the right command at ${q.turns_right} of ${q.turns} turns`,
-      note: "We tried five routes in the city, and the right place was found for 74% to 99% of the photos, measured against phone GPS" };
+      note: "We tested five routes in this city and show two of them here, while on the other three the car recognized the right place in 74% to 95% of the photos" };
   };
   const bench = (name, title, small) => {
     const d = BENCH.drives.find((v) => v.name === name), stored = [];
