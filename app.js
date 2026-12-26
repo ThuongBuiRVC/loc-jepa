@@ -26,11 +26,11 @@ function sign(box, arrow, word, color) {
 /* 1. A new image against the map image that was found for it. `pair` is the position in DATA.pairs. */
 {
   const SCENES = [
-    { name: "City at dusk", live: "After sunset", map: "Map in daylight", place: "Phù Đổng Roundabout, Ho Chi Minh City" },
-    { pair: 0, name: "Snow", live: "January snow", map: "Map in April", place: "Toronto, Boreas dataset" },
-    { pair: 7, name: "Night street", live: "Night", map: "Map in daylight", place: "Oxford, RobotCar dataset" },
-    { pair: 9, name: "Dark road", live: "Night", map: "Map in daylight", place: "Brisbane, Australia" },
-    { pair: 5, name: "Countryside", live: "Snow on the fields", map: "Map without snow", place: "Germany, 4Seasons dataset" },
+    { name: "City at dusk", live: "New photo after sunset", map: "Map photo in daylight", place: "Phù Đổng Roundabout, Ho Chi Minh City" },
+    { pair: 0, name: "Snow", live: "New photo in January", map: "Map photo in April", place: "Toronto, Boreas dataset" },
+    { pair: 7, name: "Night street", live: "New photo at night", map: "Map photo in daylight", place: "Oxford, RobotCar dataset" },
+    { pair: 9, name: "Dark road", live: "New photo at night", map: "Map photo in daylight", place: "Brisbane, Australia" },
+    { pair: 5, name: "Countryside", live: "New photo with snow", map: "Map photo without snow", place: "Germany, 4Seasons dataset" },
   ];
   const box = $("wipe"), at = $("wipe-at"), facts = $("wipe-facts").querySelectorAll("dd");
   const pair = (s) => (s.pair === undefined ? CITY.cover : DATA.pairs[s.pair]);
@@ -49,7 +49,7 @@ function sign(box, arrow, word, color) {
     map.src = p.map; map.alt = `${s.place}, ${s.map}`;
     l.textContent = s.live; r.textContent = s.map;
     facts[0].textContent = s.place;
-    facts[1].textContent = `${p.error} m from the ${s.pair === undefined ? "GPS" : "true"} position`;
+    facts[2].textContent = `${p.error} m compared with ${s.pair === undefined ? "phone GPS" : "the true position"}`;
     at.value = 50; move();
   });
 }

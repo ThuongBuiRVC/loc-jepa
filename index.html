@@ -10,7 +10,7 @@
 <meta property="og:image" content="media/city/cover_live.jpg">
 <link rel="icon" href="media/hcmute.png">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -36,10 +36,10 @@
     <div class="wipe" id="wipe">
       <img class="live" alt=""><img class="map" alt="">
       <span class="tag l"></span><span class="tag r"></span>
-      <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+      <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg><b>Drag to compare</b></i>
       <input type="range" id="wipe-at" min="0" max="100" step="0.1" value="50" aria-label="Move the border between the new image and the map image">
     </div>
-    <dl class="facts" id="wipe-facts"><div><dt>Place</dt><dd></dd></div><div><dt>Map image found</dt><dd></dd></div><div><dt>How to compare</dt><dd>Drag the handle</dd></div></dl>
+    <dl class="facts" id="wipe-facts"><div><dt>Place</dt><dd></dd></div><div><dt>What you see</dt><dd>A new photo and the map photo it was matched to</dd></div><div><dt>Location error</dt><dd></dd></div></dl>
   </div>
   <div class="scenes" id="wipe-tabs" role="group" aria-label="Scene"></div>
   <p class="note">Scenes chosen for illustration</p>
@@ -202,8 +202,8 @@
 </div></footer>
 
 <script src="lib/leaflet.js"></script>
-<script src="data.js?v=2"></script>
-<script src="city.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script src="city.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
