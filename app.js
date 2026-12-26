@@ -23,25 +23,33 @@ function sign(box, arrow, word, color) {
   box.querySelector("b").textContent = word;
 }
 
-/* 1. Live image against map image. `pair` is the position in DATA.pairs. */
+/* 1. A new image against the map image that was found for it. `pair` is the position in DATA.pairs. */
 {
-  const SHOWN = [
-    { name: "Ho Chi Minh City", live: "Second pass: after sunset", map: "Map: the same day, in daylight", place: "Phù Đổng Roundabout" },
-    { pair: 0, name: "Snow", live: "Today: January snow", map: "Map: April", place: "Boreas, Toronto" },
-    { pair: 7, name: "Night", live: "Today: night", map: "Map: daytime", place: "Oxford RobotCar" },
-    { pair: 9, name: "Dark road", live: "Today: night", map: "Map: daytime", place: "Brisbane" },
-    { pair: 5, name: "Countryside", live: "Today: snow on the fields", map: "Map: no snow", place: "4Seasons" },
+  const SCENES = [
+    { name: "City at dusk", live: "After sunset", map: "Map in daylight", place: "Phù Đổng Roundabout, Ho Chi Minh City" },
+    { pair: 0, name: "Snow", live: "January snow", map: "Map in April", place: "Toronto, Boreas dataset" },
+    { pair: 7, name: "Night street", live: "Night", map: "Map in daylight", place: "Oxford, RobotCar dataset" },
+    { pair: 9, name: "Dark road", live: "Night", map: "Map in daylight", place: "Brisbane, Australia" },
+    { pair: 5, name: "Countryside", live: "Snow on the fields", map: "Map without snow", place: "Germany, 4Seasons dataset" },
   ];
-  const box = $("wipe"), at = $("wipe-at");
+  const box = $("wipe"), at = $("wipe-at"), facts = $("wipe-facts").querySelectorAll("dd");
+  const pair = (s) => (s.pair === undefined ? CITY.cover : DATA.pairs[s.pair]);
   const move = () => box.style.setProperty("--at", at.value + "%");
   at.oninput = move;
-  choose($("wipe-tabs"), SHOWN.map((s) => s.name), (k) => {
-    const s = SHOWN[k], p = s.pair === undefined ? CITY.cover : DATA.pairs[s.pair];
+  choose($("wipe-tabs"), SCENES.map((s) => {
+    const thumb = document.createElement("span"), name = document.createElement("b");
+    thumb.className = "half";
+    thumb.append(...["live", "map"].map((k) => { const i = new Image(); i.src = pair(s)[k]; i.alt = ""; return i; }));
+    name.textContent = s.name;
+    return [thumb, name];
+  }), (k) => {
+    const s = SCENES[k], p = pair(s);
     const [live, map] = box.querySelectorAll("img"), [l, r] = box.querySelectorAll(".tag");
     live.src = p.live; live.alt = `${s.place}, ${s.live}`;
     map.src = p.map; map.alt = `${s.place}, ${s.map}`;
     l.textContent = s.live; r.textContent = s.map;
-    $("wipe-note").textContent = `${s.place}. Loc-JEPA chose this map image from the whole route, ${p.error} m from the reference position. Drag to compare. Examples chosen for illustration.`;
+    facts[0].textContent = s.place;
+    facts[1].textContent = `${p.error} m from the ${s.pair === undefined ? "GPS" : "true"} position`;
     at.value = 50; move();
   });
 }
@@ -255,7 +263,7 @@ function sign(box, arrow, word, color) {
 
 /* 5. Map memory. The side of a square is the root of its size, so its area is to scale. */
 {
-  const SIZE = [["Loc-JEPA", 7.2, 92.28, 88.71], ["MegaLoc", 33.79, 86.16, 78.03], ["BoQ", 49.15, 88.44, 84.27], ["MegaLoc + LightGlue", 566.28, 93.11, 89.11]];
+  const SIZE = [["Localization JEPA", 7.2, 92.28, 88.71], ["MegaLoc", 33.79, 86.16, 78.03], ["BoQ", 49.15, 88.44, 84.27], ["MegaLoc + LightGlue", 566.28, 93.11, 89.11]];
   $("squares").innerHTML = SIZE.map(([name, kb, boreas, four], k) =>
     `<div class="${k === 0 ? "us" : k === 3 ? "big" : ""}"><i style="--k:${Math.sqrt(kb).toFixed(2)}"></i><b>${kb.toFixed(1)} kB</b><p><strong>${name}</strong>Boreas ${boreas.toFixed(1)}%<br>4Seasons ${four.toFixed(1)}%</p></div>`).join("");
 }
@@ -263,11 +271,11 @@ function sign(box, arrow, word, color) {
 /* 6. Videos. Add a clip by adding a line and media/NAME.mp4 with media/NAME.jpg. */
 {
   const CLIPS = [
-    ["boreas", "Toronto, winter", "Boreas", "The map is from April. Snow lies at the roadside and water covers the lens."],
-    ["brisbane", "Brisbane, dusk", "Brisbane", "The map is from daytime. This clip adds a motion filter that the scores below do not use."],
-    ["hcmc_1", "Ton Duc Thang", "Ho Chi Minh City", "Phone images, no tuning on this city. 97% of images are within 5 m. A demonstration, not a benchmark: both drives are from the same day and phone, and the reference is a 3D reconstruction from the same images."],
-    ["hcmc_2", "Le Thi Rieng", "Ho Chi Minh City", "A harder street with some wrong places: 81% of images are within 5 m. A demonstration, not a benchmark: both drives are from the same day and phone, and the reference is a 3D reconstruction from the same images."],
-    ["hugsim", "Rebuilt scenes", "HUGSIM", "Real drives rebuilt as 3D scenes. The second pass is a virtual camera that weaves up to 1.5 m to either side. All 4,291 images in 29 scenes were placed within 5 m. This is an easy test: map and test share the same light and the same parked cars."],
+    ["boreas", "Toronto in winter", "Boreas dataset", "Snow lies at the roadside and water covers the lens, while the map was recorded in April"],
+    ["brisbane", "Brisbane at dusk", "Brisbane dataset", "The car drives at dusk with a daytime map, and this clip adds a motion filter that the scores below do not use"],
+    ["hcmc_1", "Ton Duc Thang", "Ho Chi Minh City", "Without any tuning on this city, 97% of the phone images are placed within 5 m; this demonstration compares two drives of the same day and phone against a 3D reconstruction from the same images, so it is not a benchmark"],
+    ["hcmc_2", "Le Thi Rieng", "Ho Chi Minh City", "On this harder street 81% of the images are placed within 5 m and some places are wrong; this demonstration compares two drives of the same day and phone against a 3D reconstruction from the same images, so it is not a benchmark"],
+    ["hugsim", "Rebuilt scenes", "HUGSIM", "A virtual camera weaves up to 1.5 m to either side through 29 real drives rebuilt as 3D scenes, and all 4,291 images were placed within 5 m in this easy test, where map and test share the same light and parked cars"],
   ];
   const video = $("clip");
   let first = true;
@@ -278,7 +286,7 @@ function sign(box, arrow, word, color) {
   }), (k) => {
     const [file, title, place, text] = CLIPS[k];
     video.poster = `media/${file}.jpg`; video.src = `media/${file}.mp4`;
-    $("clip-text").textContent = `${place}, ${title}. ${text}`;
+    $("clip-text").replaceChildren(Object.assign(document.createElement("b"), { textContent: `${title}, ${place}` }), text);
     if (!first) video.play().catch(() => {});
     first = false;
   });

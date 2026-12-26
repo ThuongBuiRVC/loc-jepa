@@ -1,4 +1,4 @@
-# Loc-JEPA project page
+# Localization JEPA project page
 
 Camera localization on recorded routes, with an interactive demo on the streets of Ho Chi Minh City.
 Faculty of Mechanical Engineering, Ho Chi Minh City University of Technology and Engineering (HCM-UTE).

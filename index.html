@@ -3,47 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loc-JEPA | HCM-UTE</title>
-<meta name="description" content="Loc-JEPA finds where a car is on a mapped route from one camera, and turns that position into left, right and straight commands without GPS.">
-<meta property="og:title" content="Loc-JEPA: drive a route once, recognize it after dark">
+<title>Localization JEPA | HCM-UTE</title>
+<meta name="description" content="Localization JEPA finds where a car is on a mapped route from one camera and turns that position into left, right and straight commands without GPS.">
+<meta property="og:title" content="Localization JEPA: recognizing a recorded route after dark">
 <meta property="og:description" content="One camera, a frozen video encoder and 7.2 kB of map per place.">
 <meta property="og:image" content="media/city/cover_live.jpg">
 <link rel="icon" href="media/hcmute.png">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
 <div class="top"><div class="in"><span>Faculty of Mechanical Engineering</span><a href="https://hcmute.edu.vn/en">hcmute.edu.vn</a></div></div>
 <nav><div class="in">
-  <a class="brand" href="#top"><img src="media/hcmute.png" alt="" width="46" height="46"><span><b>Loc-JEPA</b>Ho Chi Minh City University of Technology and Engineering</span></a>
+  <a class="brand" href="#top"><img src="media/hcmute.png" alt="" width="46" height="46"><span><b>Localization JEPA</b>Ho Chi Minh City University of Technology and Engineering</span></a>
   <span class="menu"><a href="#city">City demo</a><a href="#drive">Self-driving</a><a href="#method">Method</a><a href="#clips">Videos</a><a href="#results">Results</a></span>
 </div></nav>
 
-<header id="top"><div class="in title">
-  <h1>Drive a route once. Recognize it <em>after dark</em>.</h1>
-  <div>
-    <p>Loc-JEPA finds where a car is on a recorded route from one camera. The place it finds carries the next command: turn left, turn right or go straight. It does not use GPS.</p>
-    <!-- AUTHORS: <p class="by">Name One, Name Two</p> -->
-    <!-- LINKS:   <p class="links"><a href="PAPER_URL">Paper</a><a href="CODE_URL">Code</a></p> -->
-    <p class="go"><a class="btn" href="#city">Try it on the streets of Ho Chi Minh City</a></p>
+<header id="top">
+  <div class="in title">
+    <div><h1>Localization JEPA</h1>
+      <p class="tagline">Recognizing a recorded route with one camera, from daylight to after dark</p></div>
+    <div><p>The car learns where it is on a recorded route from a single camera, without GPS, and reads the command stored at that place to know whether to turn left, turn right or go straight</p>
+      <!-- AUTHORS: <p class="by">Name One, Name Two</p> -->
+      <!-- LINKS:   <p class="links"><a href="PAPER_URL">Paper</a><a href="CODE_URL">Code</a></p> -->
+      <p class="go"><a class="btn" href="#city">Try the city demo</a><a class="btn line" href="#clips">Watch the videos</a></p></div>
   </div>
-</div></header>
+</header>
 
-<section class="wipe" id="wipe" aria-label="Live image against the map image Loc-JEPA chose">
-  <img class="live" alt=""><img class="map" alt="">
-  <span class="tag l"></span><span class="tag r"></span>
-  <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
-  <input type="range" id="wipe-at" min="0" max="100" step="0.1" value="50" aria-label="Move the border between the live image and the map image">
+<section class="in compare" aria-label="A new image against the map image that was found for it">
+  <div class="card">
+    <div class="wipe" id="wipe">
+      <img class="live" alt=""><img class="map" alt="">
+      <span class="tag l"></span><span class="tag r"></span>
+      <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+      <input type="range" id="wipe-at" min="0" max="100" step="0.1" value="50" aria-label="Move the border between the new image and the map image">
+    </div>
+    <dl class="facts" id="wipe-facts"><div><dt>Place</dt><dd></dd></div><div><dt>Map image found</dt><dd></dd></div><div><dt>How to compare</dt><dd>Drag the handle</dd></div></dl>
+  </div>
+  <div class="scenes" id="wipe-tabs" role="group" aria-label="Scene"></div>
+  <p class="note">Scenes chosen for illustration</p>
 </section>
-<div class="in under">
-  <div class="tabs" id="wipe-tabs" role="group" aria-label="Dataset"></div>
-  <p class="note" id="wipe-note"></p>
-</div>
 
 <section id="city"><div class="in">
   <div class="head"><h2>From a street map to a driving command</h2>
-    <p>Pick a route in the center of the city. The first pass records a photo every 5 to 10&nbsp;m and gives each one a command. On a later pass, every new photo looks up its place and reads the command.</p></div>
+    <p>Pick a route in the city center, watch the first pass store a photo and its command every 5 to 10&nbsp;m, then let a later pass look up each new photo and read the command back</p></div>
   <ol class="steps" id="steps">
     <li><button type="button"><i>1</i><span><b>Choose a route</b>on the street map</span></button></li>
     <li><button type="button"><i>2</i><span><b>First pass</b>photo, encode, add command</span></button></li>
@@ -51,7 +55,7 @@
   </ol>
   <div class="desk">
     <div class="mapbox"><div id="map" role="application" aria-label="Street map with the recorded routes"></div>
-      <p class="key"><span style="--c:#1f8fe0">Turn left</span><span style="--c:#e2482d">Turn right</span><span style="--c:#2f9e44">Go straight</span><span class="spot" style="--c:#0f5bff">Loc-JEPA</span><span class="spot" style="--c:#0b2f4a">GPS</span></p></div>
+      <p class="key"><span style="--c:#1f8fe0">Turn left</span><span style="--c:#e2482d">Turn right</span><span style="--c:#2f9e44">Go straight</span><span class="spot" style="--c:#0f5bff">Localization JEPA</span><span class="spot" style="--c:#0b2f4a">GPS</span></p></div>
     <div class="stage">
       <div data-step="0"><div class="routes" id="routes" role="group" aria-label="Route"></div></div>
       <div data-step="1" hidden>
@@ -60,7 +64,7 @@
       </div>
       <div data-step="2" hidden>
         <div class="duo"><figure class="shot"><img id="live-photo" alt="Photo of the second pass" width="640" height="480"><div class="sign" id="live-sign"><svg viewBox="0 0 48 48" aria-hidden="true"><path/></svg><b></b></div><figcaption id="live-cap"></figcaption></figure>
-        <figure class="shot"><img id="found-photo" alt="Map photo Loc-JEPA found" width="640" height="480"><figcaption>Found in the map (first pass)</figcaption></figure></div>
+        <figure class="shot"><img id="found-photo" alt="Map photo Localization JEPA found" width="640" height="480"><figcaption>Found in the map (first pass)</figcaption></figure></div>
         <p class="verdict" id="verdict"></p>
       </div>
       <div class="run"><button class="btn" id="city-go" type="button"></button>
@@ -72,19 +76,19 @@
     <caption>All five routes, scored against phone GPS</caption>
     <thead><tr><th>Route</th><th class="l">Second pass</th><th>Length<small>m</small></th><th>Photos<small>map / new</small></th><th>Within 25 m<small>% of photos</small></th><th>Right command<small>% of photos</small></th><th>Turns<small>right / all</small></th></tr></thead>
     <tbody id="city-table"></tbody></table></div>
-  <p class="note">Phone GPS is itself off by about 5 to 15&nbsp;m between the tall buildings, which also shifts the start of a command. For the evening drive, the archive had stored some 50-photo videos back to front. We restored their order by matching photos with LightGlue, independently of Loc-JEPA, and cut the evening routes to the videos whose order was clear.</p>
+  <p class="note">Phone GPS is itself off by about 5 to 15&nbsp;m between the tall buildings, which also shifts the start of a command. For the evening drive, the archive had stored some 50-photo videos back to front. We restored their order by matching photos with LightGlue, independently of Localization JEPA, and cut the evening routes to the videos whose order was clear.</p>
 </div></section>
 
 <section class="dark" id="drive"><div class="in">
   <div class="head"><h2>In simulation, it drove 1.5&nbsp;km on its own commands</h2>
-    <p>The map was recorded at clear noon and the test drive was under heavy cloud. Loc-JEPA supplied every command. A separate driving model steered from the camera image. Drag the timeline or pick a junction.</p></div>
+    <p>The map was recorded at clear noon and the test drive ran under heavy cloud, with Localization JEPA supplying every command while a separate driving model steered from the camera image</p></div>
   <div class="tabs" id="drive-tabs" role="group" aria-label="Drive"></div>
   <div class="cab">
     <figure class="cam"><canvas id="cam" width="853" height="444" role="img" aria-label="Onboard camera with the path planned by the driving model"></canvas>
       <div class="sign" id="sign"><svg viewBox="0 0 48 48" aria-hidden="true"><path/></svg><b></b></div>
       <figcaption>Onboard camera, dots show the planned path</figcaption></figure>
-    <figure class="ref"><canvas id="ref" width="427" height="215" role="img" aria-label="Map image chosen by Loc-JEPA"></canvas>
-      <figcaption>Map image Loc-JEPA chose</figcaption></figure>
+    <figure class="ref"><canvas id="ref" width="427" height="215" role="img" aria-label="Map image chosen by Localization JEPA"></canvas>
+      <figcaption>Map image Localization JEPA chose</figcaption></figure>
     <figure class="plan"><svg id="plan" role="img" aria-label="The route from above with the estimated and true position"></svg>
       <figcaption><span class="dot"></span>Estimate <span class="ring"></span>True position</figcaption></figure>
   </div>
@@ -100,8 +104,8 @@
 </div></section>
 
 <section class="in" id="night">
-  <div class="head"><h2>One night image can mislead. The sequence corrects it</h2>
-    <p>At night, the best match for a single image is sometimes on another street. Loc-JEPA also asks whether the car could have moved there since the last image.</p></div>
+  <div class="head"><h2>How the sequence corrects a misleading night image</h2>
+    <p>At night the best match for a single image is sometimes on another street, so Localization JEPA also checks whether the car could have moved there since the last image</p></div>
   <div class="tabs" id="night-tabs" role="group" aria-label="Dataset"></div>
   <div class="scroll" tabindex="0" role="region" aria-label="Six moments of a night drive"><div class="strip" id="strip"></div></div>
   <p class="note">Distances are to the true position; up to 25&nbsp;m counts as correct. These two stretches were chosen because the sequence is right throughout. Over the whole Brisbane night drive, it raises the share of correct images from 26% to 68%. BoQ reaches 86% there.</p>
@@ -109,14 +113,14 @@
 
 <section class="tint" id="size"><div class="in">
   <div class="head"><h2>A place takes 7.2&nbsp;kB of map</h2>
-    <p>MegaLoc with LightGlue is less than one point more accurate at 2.5&nbsp;m, and stores 79 times as much for every place. The squares are drawn to scale.</p></div>
+    <p>MegaLoc with LightGlue is less than one point more accurate at 2.5&nbsp;m but stores 79 times as much for every place, as the squares show to scale</p></div>
   <div class="squares" id="squares"></div>
-  <p class="note">Recall@1 at 2.5&nbsp;m, same temporal observer for every method. The saving is in the map: Loc-JEPA has the largest network weights of the four, 1.2&nbsp;GB.</p>
+  <p class="note">Recall@1 at 2.5&nbsp;m, same temporal observer for every method. The saving is in the map: Localization JEPA has the largest network weights of the four, 1.2&nbsp;GB.</p>
 </div></section>
 
 <section class="in" id="clips">
   <div class="head"><h2>Real streets, from Toronto to Ho Chi Minh City</h2>
-    <p>These clips show the full system: it finds the place, then measures the car's offset from the map image.</p></div>
+    <p>These clips show the full system, which finds the place and then measures the car's offset from the map image</p></div>
   <div class="player"><video id="clip" controls muted loop playsinline preload="none"></video>
     <div class="list" id="clip-list" role="group" aria-label="Videos"></div></div>
   <p class="cap" id="clip-text"></p>
@@ -124,7 +128,7 @@
 
 <section class="tint" id="method"><div class="in">
   <div class="head"><h2>Simulation shows the filter what weather changes</h2>
-    <p>The encoder, V-JEPA&nbsp;2.1, stays frozen. A simulator can show the same place under any weather, so it reveals which feature directions carry the weather and which carry the place.</p></div>
+    <p>The V-JEPA&nbsp;2.1 encoder stays frozen, while a simulator shows the same place under any weather and so reveals which feature directions carry the weather and which carry the place</p></div>
   <div class="scroll" tabindex="0" role="region" aria-label="Method diagram"><svg class="flow" viewBox="0 0 1160 330" role="img" aria-label="Map images and live images pass through the same frozen encoder and the same filter. The filter is learned from simulated pairs. The two grids are compared cell by cell, two observers pick the place and the place gives the command.">
     <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
     <g class="wire"><path d="M150 65H196M336 65H382M522 65H568M150 265H196M336 265H382M522 265H568M452 141V103M452 189V227M668 65H700Q735 65 735 100V121M668 265H700Q735 265 735 230V209M810 165H846M986 165H1022"/></g>
@@ -138,15 +142,15 @@
     <g class="word inv"><text x="452" y="61">Weather filter<tspan x="452" dy="19">drops 256 directions</tspan></text><text x="452" y="261">Weather filter<tspan x="452" dy="19">the same one</tspan></text><text x="452" y="161">Learned in CARLA<tspan x="452" dy="17">same place, other weather</tspan></text><text x="1086" y="160">Command<tspan x="1086" dy="19">left, right, straight</tspan></text></g>
   </svg></div>
   <div class="three">
-    <div><h3>Learn the filter once</h3><p>Pairs of simulated images show the same place under different light and weather. Directions that change with the weather but say little about the place are removed. The same filter is used on every real dataset.</p></div>
-    <div><h3>Compare by region</h3><p>Each image becomes a 12&nbsp;×&nbsp;12 grid, so the layout of the scene is kept. The grids are shifted against each other to allow for another lane position or a tilted camera.</p></div>
-    <div><h3>Follow the motion</h3><p>The slow observer watches the whole route and finds the region. The fast observer trusts new images more and picks the place within 10&nbsp;m of it.</p></div>
+    <div><h3>Learn the filter once</h3><p>Simulated image pairs show one place under different light and weather, so directions that change with the weather but say little about the place can be removed, and the same filter then serves every real dataset</p></div>
+    <div><h3>Compare by region</h3><p>Each image becomes a 12&nbsp;×&nbsp;12 grid that keeps the layout of the scene, and the grids are shifted against each other to allow for another lane position or a tilted camera</p></div>
+    <div><h3>Follow the motion</h3><p>The slow observer watches the whole route to find the region, while the fast observer trusts new images more and picks the place within 10&nbsp;m of it</p></div>
   </div>
 </div></section>
 
 <section class="in" id="results">
   <div class="head"><h2>Benchmarks</h2>
-    <p>At 2.5&nbsp;m Loc-JEPA is above both single-vector methods and close to MegaLoc with LightGlue. At 25&nbsp;m BoQ is better, mostly because of the Brisbane night drive.</p></div>
+    <p>At 2.5&nbsp;m Localization JEPA is above both single-vector methods and close to MegaLoc with LightGlue, while BoQ is better at 25&nbsp;m, mostly because of the Brisbane night drive</p></div>
   <div class="scroll"><table>
     <caption>Finding the place: Recall@1 in %</caption>
     <thead><tr><th>Method</th><th>Boreas<small>2.5 m, 27 drives</small></th><th>4Seasons<small>2.5 m, 16 drives</small></th><th>Oxford<small>25 m, 1 drive</small></th><th>Brisbane<small>25 m, 5 drives</small></th></tr></thead>
@@ -154,9 +158,9 @@
       <tr><th>BoQ</th><td>88.44</td><td>84.27</td><td><b>98.72</b></td><td><b>96.02</b></td></tr>
       <tr><th>MegaLoc</th><td>86.16</td><td>78.03</td><td>98.57</td><td>93.24</td></tr>
       <tr><th>MegaLoc + LightGlue</th><td><b>93.11</b></td><td><b>89.11</b></td><td>98.67</td><td>92.98</td></tr>
-      <tr class="us"><th>Loc-JEPA</th><td>92.28</td><td>88.71</td><td>97.45</td><td>92.11</td></tr>
+      <tr class="us"><th>Localization JEPA</th><td>92.28</td><td>88.71</td><td>97.45</td><td>92.11</td></tr>
     </tbody></table></div>
-  <p class="note">Every method uses the same temporal observer. Its settings were chosen in CARLA for Loc-JEPA and reused for the others. Boreas is scored at 2 images per second.</p>
+  <p class="note">Every method uses the same temporal observer. Its settings were chosen in CARLA for Localization JEPA and reused for the others. Boreas is scored at 2 images per second.</p>
 
   <div class="scroll"><table>
     <caption>Giving the command: turns with the right command in most of their images</caption>
@@ -165,29 +169,29 @@
       <tr><th>BoQ</th><td>477 / 478</td><td>170 / 173</td><td>145 / 196</td><td><b>44 / 48</b></td></tr>
       <tr><th>MegaLoc</th><td><b>478 / 478</b></td><td>170 / 173</td><td>140 / 196</td><td>42 / 48</td></tr>
       <tr><th>MegaLoc + LightGlue</th><td><b>478 / 478</b></td><td><b>172 / 173</b></td><td>148 / 196</td><td>42 / 48</td></tr>
-      <tr class="us"><th>Loc-JEPA</th><td><b>478 / 478</b></td><td>169 / 173</td><td><b>153 / 196</b></td><td>40 / 48</td></tr>
+      <tr class="us"><th>Localization JEPA</th><td><b>478 / 478</b></td><td>169 / 173</td><td><b>153 / 196</b></td><td>40 / 48</td></tr>
     </tbody></table></div>
-  <p class="note">Scored on recorded logs of real cars, by a rule fixed beforehand. Every method is accurate enough on Boreas and 4Seasons, so Loc-JEPA has no clear advantage here. The Oxford labels give an implausibly high number of turns for one drive, so that column is less reliable.</p>
+  <p class="note">Scored on recorded logs of real cars, by a rule fixed beforehand. Every method is accurate enough on Boreas and 4Seasons, so Localization JEPA has no clear advantage here. The Oxford labels give an implausibly high number of turns for one drive, so that column is less reliable.</p>
 
   <div class="scroll"><table>
     <caption>Measuring the offset: mean of per-drive median errors</caption>
     <thead><tr><th>Dataset</th><th class="l">Method</th><th>Along<small>cm</small></th><th>Across<small>cm</small></th><th>Heading<small>degrees</small></th><th>Within 0.25 m and 2°<small>%</small></th></tr></thead>
     <tbody>
-      <tr class="us"><th rowspan="2">4Seasons<small>16 drives</small></th><th>Loc-JEPA</th><td><b>17.7</b></td><td><b>12.7</b></td><td>0.31</td><td><b>52.94</b></td></tr>
+      <tr class="us"><th rowspan="2">4Seasons<small>16 drives</small></th><th>Localization JEPA</th><td><b>17.7</b></td><td><b>12.7</b></td><td>0.31</td><td><b>52.94</b></td></tr>
       <tr><th>LightGlue</th><td>23.2</td><td>13.9</td><td><b>0.21</b></td><td>46.81</td></tr>
-      <tr class="us"><th rowspan="2">Boreas<small>29 drives</small></th><th>Loc-JEPA</th><td>13.0</td><td>8.0</td><td>0.20</td><td>64.26</td></tr>
+      <tr class="us"><th rowspan="2">Boreas<small>29 drives</small></th><th>Localization JEPA</th><td>13.0</td><td>8.0</td><td>0.20</td><td>64.26</td></tr>
       <tr><th>LightGlue</th><td><b>11.8</b></td><td><b>7.1</b></td><td><b>0.13</b></td><td><b>70.37</b></td></tr>
     </tbody></table></div>
-  <p class="note">Both methods use the map image chosen by Loc-JEPA. One Boreas drive in the opposite direction, where both score 0%, is left out. With it the shares are 62.12 and 68.03.</p>
+  <p class="note">Both methods use the map image chosen by Localization JEPA. One Boreas drive in the opposite direction, where both score 0%, is left out. With it the shares are 62.12 and 68.03.</p>
 </section>
 
 <section class="in" id="limits">
   <h2>What it cannot do yet</h2>
   <ul>
-    <li>The route must have been driven and photographed before, every 5 to 10&nbsp;m.</li>
-    <li>Very dark roads remain hard, as the Brisbane night drive shows.</li>
-    <li>It does not see traffic lights, pedestrians or obstacles.</li>
-    <li>It has steered a car in simulation only. Results on real cars are from recorded logs.</li>
+    <li>The route must have been driven and photographed before, every 5 to 10&nbsp;m</li>
+    <li>Very dark roads remain hard, as the Brisbane night drive shows</li>
+    <li>It does not see traffic lights, pedestrians or obstacles</li>
+    <li>It has steered a car in simulation only, and results on real cars come from recorded logs</li>
   </ul>
 </section>
 
@@ -198,8 +202,8 @@
 </div></footer>
 
 <script src="lib/leaflet.js"></script>
-<script src="data.js"></script>
-<script src="city.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=2"></script>
+<script src="city.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
