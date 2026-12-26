@@ -69,10 +69,3 @@ function sign(box, arrow, word, color) {
     $("wipe-tabs").scrollLeft = 0;
   });
 }
-
-/* 5. Map memory. The side of a square is the root of its size, so its area is to scale. */
-{
-  const SIZE = [["Localization JEPA", 7.2, 92.28, 88.71], ["MegaLoc", 33.79, 86.16, 78.03], ["BoQ", 49.15, 88.44, 84.27], ["MegaLoc + LightGlue", 566.28, 93.11, 89.11]];
-  $("squares").innerHTML = SIZE.map(([name, kb, boreas, four], k) =>
-    `<div class="${k === 0 ? "us" : k === 3 ? "big" : ""}"><i style="--k:${Math.sqrt(kb).toFixed(2)}"></i><b>${kb.toFixed(1)} kB</b><p><strong>${name}</strong>Boreas ${boreas.toFixed(1)}%<br>4Seasons ${four.toFixed(1)}%</p></div>`).join("");
-}

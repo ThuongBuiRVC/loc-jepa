@@ -10,7 +10,7 @@
 <meta property="og:image" content="media/city/cover_live.jpg">
 <link rel="icon" href="media/hcmute.png">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -113,24 +113,24 @@
 </div></section>
 
 <section class="in" id="compare">
-  <div class="head"><h2>The same photo, answered by four methods</h2>
+  <div class="head"><h2>The same photo, answered by seven methods</h2>
     <p>Every method looks for the camera photo in the same map, and the best answer is the map photo taken closest to the car, while a red frame marks an answer that is too far away</p></div>
   <div class="tabs" id="versus-tabs" role="group" aria-label="Drive"></div>
   <div class="versus" id="versus">
     <figure class="asked"><img id="versus-live" alt="Camera photo"><figcaption>Camera photo</figcaption></figure>
-    <div class="over"><h3 id="versus-over"></h3><div class="bars" id="versus-bars"></div></div>
   </div>
   <div class="run"><button class="btn" id="versus-go" type="button">Play</button>
     <input type="range" id="versus-at" min="0" max="23" value="0" step="1" aria-label="Photo along the drive"></div>
-  <p class="says" id="versus-says"></p>
-  <p class="note">The 24 photos are spread evenly over the longest drive in Toronto and in Germany, and over the Brisbane night drive, where the methods differ most. All four methods use the same temporal observer. The averages over all drives are under <a href="#results">Results</a>.</p>
+  <div class="whole"><div><h3 id="versus-over"></h3><p class="says" id="versus-says"></p></div>
+    <div class="bars" id="versus-bars"></div></div>
+  <p class="note">The 24 photos are spread evenly over the longest drive in Toronto and in Germany, and over the Brisbane night drive, where the methods differ most. All methods use the same temporal observer. MegaLoc followed by LightGlue, which matches every candidate photo in a second step, is under <a href="#results">Results</a>.</p>
 </section>
 
 <section class="tint" id="size"><div class="in">
-  <div class="head"><h2>A place takes 7.2&nbsp;kB of map</h2>
-    <p>MegaLoc with LightGlue is less than one point more accurate at 2.5&nbsp;m but stores 79 times as much for every place, as the squares show to scale</p></div>
-  <div class="squares" id="squares"></div>
-  <p class="note">Recall@1 at 2.5&nbsp;m, same temporal observer for every method. The saving is in the map: Localization JEPA has the largest network weights of the four, 1.2&nbsp;GB.</p>
+  <div class="head"><h2>The most accurate within 2.5&nbsp;m, with a compact map</h2>
+    <p>Among seven place recognition methods Localization JEPA finds the right place most often, and 100&nbsp;km of road fit in a map of only 7.2&nbsp;MB</p></div>
+  <div class="duel" id="duel"></div>
+  <p class="note">Right place means within 2.5&nbsp;m of the car, averaged over the Boreas and 4Seasons benchmarks. MegaLoc with an added LightGlue step reaches 91.1%. The map counts 1,000 photos for 100&nbsp;km, stored with 8-bit numbers for Localization JEPA and 32-bit numbers for the others. With 8 bits for all, BoQ would need 12.3&nbsp;MB, SALAD and MegaLoc 8.4&nbsp;MB, NetVLAD 4.1&nbsp;MB, EigenPlaces and CosPlace 2.0&nbsp;MB. The network itself is stored once, and that of Localization JEPA is the largest at 1.2&nbsp;GB.</p>
 </div></section>
 
 <section class="in" id="lane">
@@ -146,38 +146,41 @@
 </section>
 
 <section class="tint" id="method"><div class="in">
-  <div class="head"><h2>Simulation shows the filter what weather changes</h2>
-    <p>The V-JEPA&nbsp;2.1 encoder stays frozen, while a simulator shows the same place under any weather and so reveals which feature directions carry the weather and which carry the place</p></div>
-  <div class="scroll" tabindex="0" role="region" aria-label="Method diagram"><svg class="flow" viewBox="0 0 1160 330" role="img" aria-label="Map images and live images pass through the same frozen encoder and the same filter. The filter is learned from simulated pairs. The two grids are compared cell by cell, two observers pick the place and the place gives the command.">
-    <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
-    <g class="wire"><path d="M150 65H196M336 65H382M522 65H568M150 265H196M336 265H382M522 265H568M452 141V103M452 189V227M668 65H700Q735 65 735 100V121M668 265H700Q735 265 735 230V209M810 165H846M986 165H1022"/></g>
-    <g class="box"><rect x="10" y="27" width="140" height="76"/><rect x="196" y="27" width="140" height="76"/><rect x="568" y="27" width="100" height="76"/>
-      <rect x="10" y="227" width="140" height="76"/><rect x="196" y="227" width="140" height="76"/><rect x="568" y="227" width="100" height="76"/>
-      <rect x="660" y="121" width="150" height="88"/><rect x="846" y="121" width="140" height="88"/></g>
-    <g class="own"><rect x="382" y="27" width="140" height="76"/><rect x="382" y="227" width="140" height="76"/><rect x="362" y="141" width="180" height="48"/><rect x="1022" y="121" width="128" height="88"/></g>
-    <g class="word"><text x="80" y="61">Map images<tspan x="80" dy="19">first drive</tspan></text><text x="266" y="61">V-JEPA 2.1<tspan x="266" dy="19">frozen</tspan></text><text x="618" y="61">Map<tspan x="618" dy="19">12 × 12 × 48</tspan></text>
-      <text x="80" y="261">Live image<tspan x="80" dy="19">today</tspan></text><text x="266" y="261">V-JEPA 2.1<tspan x="266" dy="19">frozen</tspan></text><text x="618" y="261">Grid<tspan x="618" dy="19">12 × 12 × 48</tspan></text>
-      <text x="735" y="151">Compare cells<tspan x="735" dy="19">shifts for viewpoint</tspan><tspan x="735" dy="17">and camera mount</tspan></text><text x="916" y="151">Two observers<tspan x="916" dy="19">slow: region</tspan><tspan x="916" dy="17">fast: place</tspan></text></g>
-    <g class="word inv"><text x="452" y="61">Weather filter<tspan x="452" dy="19">drops 256 directions</tspan></text><text x="452" y="261">Weather filter<tspan x="452" dy="19">the same one</tspan></text><text x="452" y="161">Learned in CARLA<tspan x="452" dy="17">same place, other weather</tspan></text><text x="1086" y="160">Command<tspan x="1086" dy="19">left, right, straight</tspan></text></g>
+  <div class="head"><h2>How Localization JEPA recognizes a place</h2>
+    <p>Photos of the first drive and of today pass through the same network and the same filter, and the place that fits best over several seconds is the answer</p></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Diagram of Localization JEPA"><svg class="stage" id="stage" viewBox="-3 0 1168 512" role="img" aria-label="Photos of the first drive and today's photo go through the same frozen V-JEPA 2.1 network and the same weather filter, which is learned in a simulator from the same place under different weather. Each photo becomes a grid of features. Today's grid is compared with every stored grid, which gives a cost for every place along the route. The slow observer finds the region, the fast observer picks the place within 10 metres of it.">
+    <g class="wire"><path d="M180 194H217M180 404H217M345 194H387M345 404H387M525 194H567M525 404H567M460 86V112M683 194H709V250H727M683 404H709V330H727M935 290H960V182H977M960 290H977M1072 214V250M1072 325V364"/></g>
+    <g class="tip"><path d="M225 194l-12-6v12zM225 404l-12-6v12zM395 194l-12-6v12zM395 404l-12-6v12zM575 194l-12-6v12zM575 404l-12-6v12zM460 120l-6-12h12zM735 250l-12-6v12zM735 330l-12-6v12zM985 182l-12-6v12zM985 290l-12-6v12zM1072 258l-6-12h12zM1072 372l-6-12h12z"/></g>
+    <svg x="322" y="4" width="130" height="78" viewBox="0 0 480 288"><image href="media/method/sunny.webp" width="480" height="288"/></svg><svg x="468" y="4" width="130" height="78" viewBox="0 0 480 288"><image href="media/method/other.webp" width="480" height="288"/></svg><text class="left" x="614" y="38">Simulator<tspan x="614" dy="21">same place, other weather</tspan></text>
+    <rect class="card" x="8" y="132" width="180" height="108"/><rect class="card" x="4" y="136" width="180" height="108"/><svg x="0" y="140" width="180" height="108" viewBox="0 0 480 288"><image href="media/method/map.webp" width="480" height="288"/></svg><svg x="0" y="350" width="180" height="108" viewBox="0 0 480 288"><image href="media/method/live.webp" width="480" height="288"/></svg>
+    <text x="90" y="270">First drive</text><text x="90" y="480">Today</text>
+    <rect class="net" x="225" y="120" width="120" height="360"/><g class="layer"><rect x="241" y="152" width="7" height="84"/><rect x="254" y="152" width="7" height="84"/><rect x="267" y="152" width="7" height="84"/><rect x="280" y="152" width="7" height="84"/><rect x="293" y="152" width="7" height="84"/><rect x="306" y="152" width="7" height="84"/><rect x="319" y="152" width="7" height="84"/><rect x="241" y="362" width="7" height="84"/><rect x="254" y="362" width="7" height="84"/><rect x="267" y="362" width="7" height="84"/><rect x="280" y="362" width="7" height="84"/><rect x="293" y="362" width="7" height="84"/><rect x="306" y="362" width="7" height="84"/><rect x="319" y="362" width="7" height="84"/></g><text class="on" x="285" y="292">V-JEPA 2.1<tspan x="285" dy="21">frozen</tspan></text>
+    <rect class="filter" x="395" y="120" width="130" height="360"/><text class="on" x="460" y="262">Weather filter<tspan x="460" dy="24">removes weather</tspan><tspan x="460" dy="20">keeps the place</tspan></text>
+    <rect class="card" x="585" y="130" width="108" height="108"/><rect class="card" x="580" y="135" width="108" height="108"/><g id="grid-map" transform="translate(575 140)"></g><g id="grid-live" transform="translate(575 350)"></g>
+    <text x="629" y="270">Stored map</text><text x="629" y="480">Today</text>
+    <rect class="card" x="735" y="190" width="200" height="200"/><text x="835" y="216">Compare with</text><text x="835" y="236">every stored place</text><g id="cost"></g><text x="835" y="380"><tspan>position along the route</tspan></text>
+    <rect class="filter" x="985" y="140" width="175" height="74"/><text class="on" x="1072" y="172">Slow observer<tspan x="1072" dy="22">finds the region</tspan></text>
+    <rect class="filter" x="985" y="258" width="175" height="67"/><text class="on" x="1072" y="286">Fast observer<tspan x="1072" dy="22">picks the place in it</tspan></text>
+    <rect class="hit" x="981" y="372" width="179" height="113"/><svg x="985" y="376" width="171" height="103" viewBox="0 0 480 288"><image href="media/method/map.webp" width="480" height="288"/></svg><text x="1072" y="506">Place found</text>
   </svg></div>
-  <div class="three">
-    <div><h3>Learn the filter once</h3><p>Simulated image pairs show one place under different light and weather, so directions that change with the weather but say little about the place can be removed, and the same filter then serves every real dataset</p></div>
-    <div><h3>Compare by region</h3><p>Each image becomes a 12&nbsp;×&nbsp;12 grid that keeps the layout of the scene, and the grids are shifted against each other to allow for another lane position or a tilted camera</p></div>
-    <div><h3>Follow the motion</h3><p>The slow observer watches the whole route to find the region, while the fast observer trusts new images more and picks the place within 10&nbsp;m of it</p></div>
-  </div>
+  <p class="note">The grids and the curve are the real features and matching costs of this winter photo in Toronto</p>
 </div></section>
 
 <section class="in" id="results">
   <div class="head"><h2>Benchmarks</h2>
-    <p>At 2.5&nbsp;m Localization JEPA is above both single-vector methods and close to MegaLoc with LightGlue, while BoQ is better at 25&nbsp;m, mostly because of the Brisbane night drive</p></div>
+    <p>Within 2.5&nbsp;m Localization JEPA is ahead of the six other place recognition methods, and only MegaLoc with an added LightGlue step scores slightly higher, while SALAD, BoQ and MegaLoc are better within 25&nbsp;m, mostly because of the Brisbane night drive</p></div>
   <div class="scroll"><table>
     <caption>Photos for which the right place was found, in %</caption>
     <thead><tr><th>Method</th><th>Boreas<small>2.5 m, 27 drives</small></th><th>4Seasons<small>2.5 m, 16 drives</small></th><th>Oxford<small>25 m, 1 drive</small></th><th>Brisbane<small>25 m, 5 drives</small></th></tr></thead>
     <tbody>
-      <tr><th>BoQ</th><td>88.44</td><td>84.27</td><td><b>98.72</b></td><td><b>96.02</b></td></tr>
-      <tr><th>MegaLoc</th><td>86.16</td><td>78.03</td><td>98.57</td><td>93.24</td></tr>
-      <tr><th>MegaLoc + LightGlue</th><td><b>93.11</b></td><td><b>89.11</b></td><td>98.67</td><td>92.98</td></tr>
       <tr class="us"><th>Localization JEPA</th><td>92.28</td><td>88.71</td><td>97.45</td><td>92.11</td></tr>
+      <tr><th>NetVLAD</th><td>75.79</td><td>70.84</td><td>16.48</td><td>70.20</td></tr>
+      <tr><th>CosPlace</th><td>84.90</td><td>77.24</td><td>64.96</td><td>79.81</td></tr>
+      <tr><th>EigenPlaces</th><td>87.37</td><td>82.66</td><td>83.58</td><td>81.99</td></tr>
+      <tr><th>SALAD</th><td>85.99</td><td>81.75</td><td><b>98.78</b></td><td>94.95</td></tr>
+      <tr><th>BoQ</th><td>88.44</td><td>84.27</td><td>98.72</td><td><b>96.02</b></td></tr>
+      <tr><th>MegaLoc</th><td>86.16</td><td>78.03</td><td>98.57</td><td>93.24</td></tr>
+      <tr><th>MegaLoc + LightGlue<small>with a second matching step</small></th><td><b>93.11</b></td><td><b>89.11</b></td><td>98.67</td><td>92.98</td></tr>
     </tbody></table></div>
   <p class="note">Every method uses the same temporal observer. Its settings were chosen in CARLA for Localization JEPA and reused for the others. Boreas is scored at 2 images per second.</p>
 
@@ -223,15 +226,17 @@
 </div></footer>
 
 <script src="lib/leaflet.js"></script>
-<script src="data.js?v=12"></script>
-<script src="city.js?v=12"></script>
-<script src="bench.js?v=12"></script>
-<script src="pilot.js?v=12"></script>
-<script src="app.js?v=12"></script>
-<script src="ride.js?v=12"></script>
-<script src="lane.js?v=12"></script>
-<script src="top.js?v=12"></script>
-<script src="compare.js?v=12"></script>
-<script src="versus.js?v=12"></script>
+<script src="data.js?v=13"></script>
+<script src="city.js?v=13"></script>
+<script src="bench.js?v=13"></script>
+<script src="pilot.js?v=13"></script>
+<script src="app.js?v=13"></script>
+<script src="ride.js?v=13"></script>
+<script src="lane.js?v=13"></script>
+<script src="top.js?v=13"></script>
+<script src="compare.js?v=13"></script>
+<script src="versus.js?v=13"></script>
+<script src="method.js?v=13"></script>
+<script src="stage.js?v=13"></script>
 </body>
 </html>
