@@ -10,7 +10,7 @@
 <meta property="og:image" content="media/city/cover_live.jpg">
 <link rel="icon" href="media/hcmute.png">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 
@@ -183,60 +183,41 @@
     </tbody></table></div>
   <p class="note">Every method follows the car over time in the same way, with settings chosen in CARLA for Localization JEPA. Boreas is scored at 2 images per second.</p>
 
-  <details class="more"><summary>More results: turn commands and exact position</summary>
-  <div class="scroll"><table>
-    <caption>Giving the command: turns with the right command in most of their images</caption>
-    <thead><tr><th>Method</th><th>Boreas</th><th>4Seasons</th><th>Oxford</th><th>Brisbane</th></tr></thead>
+  <div class="scroll"><table class="exact">
+    <caption>Exact position of the car, measured from the photo that was found</caption>
+    <thead><tr><th rowspan="2">Method</th><th colspan="4">4Seasons<small>16 drives</small></th><th colspan="4">Boreas<small>29 drives</small></th></tr>
+      <tr><th>Ahead<small>error, cm</small></th><th>Sideways<small>error, cm</small></th><th>Heading<small>error, °</small></th><th>Within 25 cm, 2°<small>% of photos</small></th><th>Ahead<small>error, cm</small></th><th>Sideways<small>error, cm</small></th><th>Heading<small>error, °</small></th><th>Within 25 cm, 2°<small>% of photos</small></th></tr></thead>
     <tbody>
-      <tr><th>BoQ</th><td>477 / 478</td><td>170 / 173</td><td>145 / 196</td><td><b>44 / 48</b></td></tr>
-      <tr><th>MegaLoc</th><td><b>478 / 478</b></td><td>170 / 173</td><td>140 / 196</td><td>42 / 48</td></tr>
-      <tr><th>MegaLoc + LightGlue</th><td><b>478 / 478</b></td><td><b>172 / 173</b></td><td>148 / 196</td><td>42 / 48</td></tr>
-      <tr class="us"><th>Localization JEPA</th><td><b>478 / 478</b></td><td>169 / 173</td><td><b>153 / 196</b></td><td>40 / 48</td></tr>
+      <tr class="us"><th>Localization JEPA</th><td><b>17.7</b></td><td><b>12.7</b></td><td>0.31</td><td><b>52.94</b></td><td>13.0</td><td>8.0</td><td>0.20</td><td>64.26</td></tr>
+      <tr><th>SuperPoint + LightGlue</th><td>23.2</td><td>13.9</td><td><b>0.21</b></td><td>46.81</td><td><b>11.8</b></td><td><b>7.1</b></td><td><b>0.13</b></td><td><b>70.37</b></td></tr>
     </tbody></table></div>
-  <p class="note">Scored on recorded logs of real cars. The methods are nearly equal on Boreas and 4Seasons, and the Oxford column is less reliable because its position labels are noisy.</p>
-
-  <div class="scroll"><table>
-    <caption>Measuring the offset: mean of per-drive median errors</caption>
-    <thead><tr><th>Dataset</th><th class="l">Method</th><th>Along<small>cm</small></th><th>Across<small>cm</small></th><th>Heading<small>degrees</small></th><th>Within 0.25 m and 2°<small>%</small></th></tr></thead>
-    <tbody>
-      <tr class="us"><th rowspan="2">4Seasons<small>16 drives</small></th><th>Localization JEPA</th><td><b>17.7</b></td><td><b>12.7</b></td><td>0.31</td><td><b>52.94</b></td></tr>
-      <tr><th>LightGlue</th><td>23.2</td><td>13.9</td><td><b>0.21</b></td><td>46.81</td></tr>
-      <tr class="us"><th rowspan="2">Boreas<small>29 drives</small></th><th>Localization JEPA</th><td>13.0</td><td>8.0</td><td>0.20</td><td>64.26</td></tr>
-      <tr><th>LightGlue</th><td><b>11.8</b></td><td><b>7.1</b></td><td><b>0.13</b></td><td><b>70.37</b></td></tr>
-    </tbody></table></div>
-  <p class="note">Both methods start from the photo chosen by Localization JEPA. One Boreas drive in the opposite direction, where both score 0%, is left out, and with it the shares are 62.12 and 68.03.</p>
-  </details>
+  <p class="note">Every method starts from the same photos, the ones found by Localization JEPA. Errors are the median of each drive, averaged over the drives. One Boreas drive in the opposite direction is left out.</p>
 </section>
 
 <section class="in" id="limits">
-  <h2>What it cannot do yet</h2>
-  <ul>
-    <li>The route must have been driven and photographed before, every few meters</li>
-    <li>Very dark roads remain hard, as the Brisbane night drive shows</li>
-    <li>In Ho Chi Minh City it is less reliable on some streets</li>
-    <li>It does not see traffic lights, pedestrians or obstacles</li>
-    <li>It has steered a car in simulation only, and results on real cars come from recorded logs</li>
-  </ul>
+  <h2>Limitations</h2>
+  <div><p>Localization JEPA works on routes that have been driven once before, with a photo stored every few meters. It is less reliable on very dark roads, such as the night drive in Brisbane, and on some streets of Ho Chi Minh City.</p>
+  <p>It tells the car where it is and which way to go, so traffic lights, pedestrians and obstacles have to be handled by another system. So far it has steered a car only in simulation, and the results on real cars come from recorded drives.</p></div>
 </section>
 
 <footer><div class="in">
   <div class="foot"><img src="media/hcmute.png" alt="HCM-UTE" width="72" height="72"><p><b>Ho Chi Minh City University of Technology and Engineering</b>Faculty of Mechanical Engineering</p></div>
   <h2>Credits</h2>
-  <p>Encoder: V-JEPA&nbsp;2.1. Driving AI: NeuroPilot, Apache&nbsp;2.0. Simulator: CARLA. Data: Boreas, 4Seasons, Oxford RobotCar and Brisbane. Ho Chi Minh City photos: KartaView contributors, CC&nbsp;BY-SA&nbsp;4.0, resized and cropped. Street map: OpenStreetMap contributors, ODbL. Map display: Leaflet. Routes: OSRM. All images remain under the licenses of their datasets. Typeface: Inter, SIL Open Font License.</p>
+  <p>Localization JEPA is built on the V-JEPA&nbsp;2.1 encoder and was tested with the NeuroPilot driving AI (Apache&nbsp;2.0) in the CARLA simulator. The benchmark photos come from Boreas, 4Seasons, Oxford RobotCar and Brisbane, and remain under the licenses of their datasets. The photos of Ho Chi Minh City are by KartaView contributors (CC&nbsp;BY-SA&nbsp;4.0) and have been resized and cropped. The maps use data from OpenStreetMap contributors (ODbL), with Leaflet for display and OSRM for routes. The typeface is Inter (SIL Open Font License).</p>
 </div></footer>
 
 <script src="lib/leaflet.js"></script>
-<script src="data.js?v=24"></script>
-<script src="city.js?v=24"></script>
-<script src="bench.js?v=24"></script>
-<script src="pilot.js?v=24"></script>
-<script src="app.js?v=24"></script>
-<script src="ride.js?v=24"></script>
-<script src="lane.js?v=24"></script>
-<script src="top.js?v=24"></script>
-<script src="compare.js?v=24"></script>
-<script src="versus.js?v=24"></script>
-<script src="method.js?v=24"></script>
-<script src="stage.js?v=24"></script>
+<script src="data.js?v=25"></script>
+<script src="city.js?v=25"></script>
+<script src="bench.js?v=25"></script>
+<script src="pilot.js?v=25"></script>
+<script src="app.js?v=25"></script>
+<script src="ride.js?v=25"></script>
+<script src="lane.js?v=25"></script>
+<script src="top.js?v=25"></script>
+<script src="compare.js?v=25"></script>
+<script src="versus.js?v=25"></script>
+<script src="method.js?v=25"></script>
+<script src="stage.js?v=25"></script>
 </body>
 </html>
