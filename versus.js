@@ -6,7 +6,7 @@
   const TEXT = {
     germany: ["Country road in Germany", "On this road Localization JEPA is right for 93 of 100 photos, while the next best method is right for 76"],
     toronto: ["Winter in Toronto", "In falling snow Localization JEPA is right for 93 of 100 photos, while the next best method is right for 85"],
-    brisbane: ["Night in Brisbane", "On this night drive BoQ, SALAD and MegaLoc are better, and dark roads remain the weak point of Localization JEPA"],
+    brisbane: ["Night in Brisbane", "This drive is at night with few street lights, and here BoQ, SALAD and MegaLoc do better, while on the other four drives of the same road Localization JEPA is right for 98 of 100 photos"],
   };
   const at = $("versus-at"), go = $("versus-go"), box = $("versus");
   const cells = METHOD.map((name, m) => {
@@ -39,8 +39,8 @@
     now = DRIVES[n];
     at.value = now.live.findIndex((_, k) => new Set(now.off.map((r) => r[k] < now.near)).size > 1);          // the first photo on which the methods disagree
     if (seen) show();
-    $("versus-over").textContent = `Answers within ${now.near} m of the car, over all ${now.photos.toLocaleString("en")} photos of this drive`;
-    $("versus-bars").innerHTML = METHOD.map((name, m) => `<span class="${m ? "" : "us"}">${name}</span><i style="--k:${now.right[m]}">${Math.round(now.right[m])}%</i>`).join("");
+    $("versus-over").textContent = `Photos answered within ${now.near} m of the car on this drive`;
+    $("versus-bars").innerHTML = METHOD.map((name, m) => `<span class="${m ? "" : "us"}">${name}</span><i style="--k:${now.right[m] / 100}"><b>${now.right[m] < 1 ? now.right[m].toFixed(1) : Math.round(now.right[m])}%</b></i>`).join("");
     $("versus-says").textContent = TEXT[now.name][1];
     if (timer) run(true);
   });

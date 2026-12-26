@@ -10,7 +10,7 @@
 <meta property="og:image" content="media/city/cover_live.jpg">
 <link rel="icon" href="media/hcmute.png">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
@@ -134,15 +134,18 @@
 </div></section>
 
 <section class="in" id="lane">
-  <div class="head"><h2>Then it measures where the car is on the road</h2>
-    <p>Once the place is found, Localization JEPA compares the camera image with the stored photo of that place, and the difference between the two views tells where the car stands</p></div>
+  <div class="head"><h2>Then it measures how far the car has shifted</h2>
+    <p>Both photos show the same spot, and from the small difference between them Localization JEPA works out how far left or right the car is from where the stored photo was taken</p></div>
+  <video id="lane-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="lane">
-    <figure><video id="lane-film" muted loop playsinline preload="none" poster="media/lane.jpg" aria-label="Winter drive in Toronto with the route of the map drive painted on the road"></video><button class="btn" id="lane-go" type="button">Play</button></figure>
-    <div class="top"><canvas id="lane-top" role="img" aria-label="The car from above, the measured position over the true position"></canvas></div>
+    <figure><canvas id="lane-then" width="800" height="450" role="img" aria-label="Stored photo of the first drive"></canvas><figcaption>Stored photo, spring</figcaption></figure>
+    <figure><canvas id="lane-now" width="800" height="450" role="img" aria-label="Camera photo of the winter drive at the same spot"></canvas><figcaption>Camera photo, winter</figcaption></figure>
+    <div class="above"><canvas id="lane-top" role="img" aria-label="The car from above, beside its place on the first drive"></canvas></div>
+    <div class="told"><p class="says" id="lane-says"></p>
+      <ul class="key3"><li><i class="k2"></i>Where the stored photo was taken</li><li><i></i>Where the car is, measured from the two photos</li></ul>
+      <button class="btn" id="lane-go" type="button">Play</button></div>
   </div>
-  <ul class="key3"><li><i class="k1"></i>Car measured by Localization JEPA</li><li><i class="k2"></i>Where the car really was</li><li><i class="k3"></i>Route driven when the map was recorded</li></ul>
-  <p class="says">In this minute in Toronto the two cars are typically 15&nbsp;cm apart, about the length of a phone, even with snow on the ground and water on the lens</p>
-  <p class="note">Example from the Boreas dataset, film brightened for display, scores for all drives under <a href="#results">Results</a></p>
+  <p class="note">Checked against the position recorded by the test car, the sideways distance is typically 8&nbsp;cm off in this minute. The drives are from the Boreas dataset, the stored one from April 2021 and the winter one from December 2020. The winter photo is brightened for display, and the scores for all drives are under <a href="#results">Results</a>.</p>
 </section>
 
 <section class="tint" id="method"><div class="in">
@@ -155,15 +158,20 @@
     <rect class="card" x="8" y="132" width="180" height="108"/><rect class="card" x="4" y="136" width="180" height="108"/><svg x="0" y="140" width="180" height="108" viewBox="0 0 480 288"><image href="media/method/map.webp" width="480" height="288"/></svg><svg x="0" y="350" width="180" height="108" viewBox="0 0 480 288"><image href="media/method/live.webp" width="480" height="288"/></svg>
     <text x="90" y="270">First drive</text><text x="90" y="480">Today</text>
     <rect class="net" x="225" y="120" width="120" height="360"/><g class="layer"><rect x="241" y="152" width="7" height="84"/><rect x="254" y="152" width="7" height="84"/><rect x="267" y="152" width="7" height="84"/><rect x="280" y="152" width="7" height="84"/><rect x="293" y="152" width="7" height="84"/><rect x="306" y="152" width="7" height="84"/><rect x="319" y="152" width="7" height="84"/><rect x="241" y="362" width="7" height="84"/><rect x="254" y="362" width="7" height="84"/><rect x="267" y="362" width="7" height="84"/><rect x="280" y="362" width="7" height="84"/><rect x="293" y="362" width="7" height="84"/><rect x="306" y="362" width="7" height="84"/><rect x="319" y="362" width="7" height="84"/></g><text class="on" x="285" y="292">V-JEPA 2.1<tspan x="285" dy="21">frozen</tspan></text>
-    <rect class="filter" x="395" y="120" width="130" height="360"/><text class="on" x="460" y="262">Weather filter<tspan x="460" dy="24">removes weather</tspan><tspan x="460" dy="20">keeps the place</tspan></text>
+    <rect class="filter" x="395" y="120" width="130" height="360"/><text class="on" x="460" y="262">Weather filter<tspan x="460" dy="24">removes weather</tspan><tspan x="460" dy="20">keeps the place</tspan></text><circle class="dot" cx="395" cy="120" r="15"/><text class="num" x="395" y="126">1</text>
     <rect class="card" x="585" y="130" width="108" height="108"/><rect class="card" x="580" y="135" width="108" height="108"/><g id="grid-map" transform="translate(575 140)"></g><g id="grid-live" transform="translate(575 350)"></g>
     <text x="629" y="270">Stored map</text><text x="629" y="480">Today</text>
-    <rect class="card" x="735" y="190" width="200" height="200"/><text x="835" y="216">Compare with</text><text x="835" y="236">every stored place</text><g id="cost"></g><text x="835" y="380"><tspan>position along the route</tspan></text>
-    <rect class="filter" x="985" y="140" width="175" height="74"/><text class="on" x="1072" y="172">Slow observer<tspan x="1072" dy="22">finds the region</tspan></text>
-    <rect class="filter" x="985" y="258" width="175" height="67"/><text class="on" x="1072" y="286">Fast observer<tspan x="1072" dy="22">picks the place in it</tspan></text>
-    <rect class="hit" x="981" y="372" width="179" height="113"/><svg x="985" y="376" width="171" height="103" viewBox="0 0 480 288"><image href="media/method/map.webp" width="480" height="288"/></svg><text x="1072" y="506">Place found</text>
+    <rect class="card" x="735" y="190" width="200" height="200"/><text x="835" y="216">Compare with every</text><text x="835" y="236">photo of the route</text><g id="cost"></g><text x="835" y="380"><tspan>800 m of the route</tspan></text><circle class="dot" cx="735" cy="190" r="15"/><text class="num" x="735" y="196">2</text>
+    <rect class="filter" x="985" y="140" width="175" height="74"/><text class="on" x="1072" y="172">Find the area<tspan x="1072" dy="22">on the whole route</tspan></text>
+    <rect class="filter" x="985" y="258" width="175" height="67"/><text class="on" x="1072" y="286">Pick the photo<tspan x="1072" dy="22">within 10 m of it</tspan></text>
+    <circle class="dot" cx="985" cy="140" r="15"/><text class="num" x="985" y="146">3</text><text x="1080" y="122">Follow the car</text><rect class="hit" x="981" y="372" width="179" height="113"/><svg x="985" y="376" width="171" height="103" viewBox="0 0 480 288"><image href="media/method/map.webp" width="480" height="288"/></svg><text x="1072" y="506">Place found</text>
   </svg></div>
-  <p class="note">The grids and the curve are the real features and matching costs of this winter photo in Toronto</p>
+  <ol class="steps">
+    <li><h3>Remove the weather</h3><p>The simulator shows one spot in sun, rain and dark, so whatever changes between those photos is weather, and the filter takes that part out of the features</p><small>Generalized eigenvectors, then PCA</small></li>
+    <li><h3>Compare with the route</h3><p>Today&rsquo;s photo is compared with every photo of the first drive, and the curve shows how different each one is, so its lowest point is the best match</p><small>Squared feature distance with small image shifts</small></li>
+    <li><h3>Follow the car</h3><p>Two streets can look alike in one photo, so the last seconds of driving first tell which area the car is in, and then the best photo near that area is picked</p><small>Dynamic programming over position and speed, as in Viterbi</small></li>
+  </ol>
+  <p class="note">The colored grids and the curve are real, computed from this winter photo in Toronto</p>
 </div></section>
 
 <section class="in" id="results">
@@ -226,17 +234,17 @@
 </div></footer>
 
 <script src="lib/leaflet.js"></script>
-<script src="data.js?v=13"></script>
-<script src="city.js?v=13"></script>
-<script src="bench.js?v=13"></script>
-<script src="pilot.js?v=13"></script>
-<script src="app.js?v=13"></script>
-<script src="ride.js?v=13"></script>
-<script src="lane.js?v=13"></script>
-<script src="top.js?v=13"></script>
-<script src="compare.js?v=13"></script>
-<script src="versus.js?v=13"></script>
-<script src="method.js?v=13"></script>
-<script src="stage.js?v=13"></script>
+<script src="data.js?v=14"></script>
+<script src="city.js?v=14"></script>
+<script src="bench.js?v=14"></script>
+<script src="pilot.js?v=14"></script>
+<script src="app.js?v=14"></script>
+<script src="ride.js?v=14"></script>
+<script src="lane.js?v=14"></script>
+<script src="top.js?v=14"></script>
+<script src="compare.js?v=14"></script>
+<script src="versus.js?v=14"></script>
+<script src="method.js?v=14"></script>
+<script src="stage.js?v=14"></script>
 </body>
 </html>
