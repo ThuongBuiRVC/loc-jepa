@@ -11,19 +11,15 @@
   const smooth = (line, h) => line.map((_, k) => { const p = line.slice(Math.max(0, k - h), k + h + 1); return [0, 1].map((a) => p.reduce((s, q) => s + q[a], 0) / p.length); });
 
   const street = (name, title, small) => {
-    const r = CITY.routes.find((v) => v.name === name), q = r.result, right = Math.round(q.within_25 * r.true.length / 100);
+    const r = CITY.routes.find((v) => v.name === name);
     return { title, small, folder: `city/${name}`, geo: true, turns: true, line: r.line, command: r.command, live: r.true.map((_, n) => n), found: r.found, given: r.given, wanted: r.wanted,
-      stored: r.places.map((s) => [r.line[Math.min(s, r.line.length - 1)], r.command[s]]), off: r.found.map((f, n) => Math.abs(r.places[f] - r.true[n])),
-      says: `The car recognized the right place in ${right} of ${r.true.length} photos and had the right command at ${q.turns_right} of ${q.turns} turns`,
-      note: "We tested five routes in this city and show two of them here, while on the other three the car recognized the right place in 74% to 95% of the photos" };
+      stored: r.places.map((s) => [r.line[Math.min(s, r.line.length - 1)], r.command[s]]), off: r.found.map((f, n) => Math.abs(r.places[f] - r.true[n])) };
   };
   const bench = (name, title, small) => {
     const d = BENCH.drives.find((v) => v.name === name), stored = [];
     d.map.forEach((f, n) => { stored[f] ??= [d.at[n], d.given[n]]; });
     return { title, small, folder: `bench/${name}`, turns: d.turns, line: d.turns ? d.line : smooth(d.line, 8), command: d.command, live: d.live, found: d.map, given: d.given, wanted: d.wanted, stored,
-      off: d.at.map(([x, y], n) => Math.hypot(x - d.true[n][0], y - d.true[n][1])),
-      says: `Over the whole ${d.km} km drive, the car recognized the right place in ${Math.round(d.right)}% of ${d.photos.toLocaleString("en")} photos`,
-      note: d.turns ? "Shown is a stretch with many turns" : "The position labels of this drive are too noisy to derive commands, so only the place is shown" };
+      off: d.at.map(([x, y], n) => Math.hypot(x - d.true[n][0], y - d.true[n][1])) };
   };
   const PLACES = [street("ton_duc_thang", "Ho Chi Minh City", "by day"), street("khanh_hoi", "Ho Chi Minh City", "after sunset"), bench("oxford", "Oxford", "at night"),
     bench("toronto", "Toronto", "in a snowstorm"), bench("germany", "Germany", "in winter"), bench("brisbane", "Brisbane", "at sunset")];
@@ -83,8 +79,7 @@
     $("ride-was").classList.toggle("wait", learn);
     $("ride-sign").hidden = !p.turns;
     sign($("ride-sign"), ARROW[c], NAME[c], COLOR[c]);
-    if (learn) $("ride-n").textContent = n + 1;
-    else {
+    if (!learn) {
       const right = p.off[k] < NEAR, ok = $("ride-ok");
       $("ride-map").src = file(p.folder, "m", p.found[k]);
       ok.textContent = !right ? "Wrong place" : p.turns && c !== p.wanted[k] ? "Right place, wrong command" : "Right place";
@@ -114,7 +109,7 @@
     stop();
     p = PLACES[k]; first = p.stored.length; last = first + p.live.length - 1; bar.max = last;
     bar.style.setProperty("--first", `${100 * first / last}%`);
-    $("ride-says").textContent = p.says; $("ride-note").textContent = p.note;
+    $("ride-says").textContent = `In ${p.title} the car finds its way again ${p.small}`;
     route(); show(0);
     if (seen && !still) play(); else text();
   });

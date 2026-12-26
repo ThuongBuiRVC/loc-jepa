@@ -10,7 +10,7 @@
 <meta property="og:image" content="media/city/cover_live.jpg">
 <link rel="icon" href="media/hcmute.png">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -43,7 +43,7 @@
   </div>
   <div class="groups" id="wipe-groups" role="group" aria-label="Group of scenes"></div>
   <div class="scenes" id="wipe-tabs" role="group" aria-label="Scene"></div>
-  <p class="note">Example scenes, the full scores are under <a href="#results">Results</a></p>
+  <p class="note">Example photos, full scores under <a href="#results">Results</a></p>
 </section>
 
 <section id="city"><div class="in">
@@ -53,13 +53,13 @@
   <div class="ride">
     <figure class="now"><img id="ride-live" alt=""><span class="tag l" id="ride-tag"></span>
       <div class="sign" id="ride-sign"><svg viewBox="0 0 48 48" aria-hidden="true"><path/></svg><b></b></div></figure>
-    <figure class="was" id="ride-was"><img id="ride-map" alt=""><span class="tag l">Place it recognizes</span><b id="ride-ok"></b><p><b id="ride-n"></b>places stored</p></figure>
+    <figure class="was" id="ride-was"><img id="ride-map" alt=""><span class="tag l">Place it recognizes</span><b id="ride-ok"></b><p>Storing the places</p></figure>
     <div class="way"><div id="map" role="application" aria-label="Street map with the route"></div><svg id="way" role="img" aria-label="The route from above"></svg></div>
   </div>
   <div class="run"><button class="btn" id="ride-go" type="button"></button>
     <input type="range" id="ride-at" min="0" value="0" step="1" aria-label="Position in the two drives"></div>
   <p class="says" id="ride-says"></p>
-  <p class="note" id="ride-note"></p>
+  <p class="note">Example drives, full scores under <a href="#results">Results</a>, with two of the five routes tested in Ho Chi Minh City</p>
 </div></section>
 
 <section class="dark" id="drive"><div class="in">
@@ -123,14 +123,14 @@
     <input type="range" id="versus-at" min="0" max="23" value="0" step="1" aria-label="Photo along the drive"></div>
   <div class="whole"><div><h3 id="versus-over"></h3><p class="says" id="versus-says"></p></div>
     <div class="bars" id="versus-bars"></div></div>
-  <p class="note">The 24 photos are spread evenly over the longest drive in Toronto and in Germany, and over the Brisbane night drive, where the methods differ most. All methods use the same temporal observer. MegaLoc followed by LightGlue, which matches every candidate photo in a second step, is under <a href="#results">Results</a>.</p>
+  <p class="note">Example photos spread evenly over each drive, full scores under <a href="#results">Results</a></p>
 </section>
 
 <section class="tint" id="size"><div class="in">
   <div class="head"><h2>The most accurate within 2.5&nbsp;m, with a compact map</h2>
     <p>Among seven place recognition methods Localization JEPA finds the right place most often, and 100&nbsp;km of road fit in a map of only 7.2&nbsp;MB</p></div>
   <div class="duel" id="duel"></div>
-  <p class="note">Right place means within 2.5&nbsp;m of the car, averaged over the Boreas and 4Seasons benchmarks. MegaLoc with an added LightGlue step reaches 91.1%. The map counts 1,000 photos for 100&nbsp;km, stored with 8-bit numbers for Localization JEPA and 32-bit numbers for the others. With 8 bits for all, BoQ would need 12.3&nbsp;MB, SALAD and MegaLoc 8.4&nbsp;MB, NetVLAD 4.1&nbsp;MB, EigenPlaces and CosPlace 2.0&nbsp;MB. The network itself is stored once, and that of Localization JEPA is the largest at 1.2&nbsp;GB.</p>
+  <p class="note">One photo every 100&nbsp;m, stored with 8-bit numbers for Localization JEPA and 32-bit numbers for the others. With 8 bits for all, EigenPlaces and CosPlace would have the smallest map.</p>
 </div></section>
 
 <section class="in" id="lane">
@@ -145,7 +145,7 @@
       <ul class="key3"><li><i class="k2"></i>Where the stored photo was taken</li><li><i></i>Where the car is, measured from the two photos</li></ul>
       <button class="btn" id="lane-go" type="button">Play</button></div>
   </div>
-  <p class="note">Checked against the position recorded by the test car, the sideways distance is typically 8&nbsp;cm off in this minute. The drives are from the Boreas dataset, the stored one from April 2021 and the winter one from December 2020. The winter photo is brightened for display, and the scores for all drives are under <a href="#results">Results</a>.</p>
+  <p class="note">Typically 8&nbsp;cm off in this minute of driving, full scores under <a href="#results">Results</a>. The winter photo is brightened for display.</p>
 </section>
 
 <section class="tint" id="method"><div class="in">
@@ -171,7 +171,7 @@
     <li><h3>Compare with the route</h3><p>Today&rsquo;s photo is compared with every photo of the first drive, and the curve shows how different each one is, so its lowest point is the best match</p><small>Squared feature distance with small image shifts</small></li>
     <li><h3>Follow the car</h3><p>Two streets can look alike in one photo, so the last seconds of driving first tell which area the car is in, and then the best photo near that area is picked</p><small>Dynamic programming over position and speed, as in Viterbi</small></li>
   </ol>
-  <p class="note">The colored grids and the curve are real, computed from this winter photo in Toronto</p>
+  <p class="note">Grids and curve computed from this winter photo in Toronto</p>
 </div></section>
 
 <section class="in" id="results">
@@ -190,7 +190,7 @@
       <tr><th>MegaLoc</th><td>86.16</td><td>78.03</td><td>98.57</td><td>93.24</td></tr>
       <tr><th>MegaLoc + LightGlue<small>with a second matching step</small></th><td><b>93.11</b></td><td><b>89.11</b></td><td>98.67</td><td>92.98</td></tr>
     </tbody></table></div>
-  <p class="note">Every method uses the same temporal observer. Its settings were chosen in CARLA for Localization JEPA and reused for the others. Boreas is scored at 2 images per second.</p>
+  <p class="note">Every method follows the car over time in the same way, with settings chosen in CARLA for Localization JEPA. Boreas is scored at 2 images per second.</p>
 
   <details class="more"><summary>More results: turn commands and exact position</summary>
   <div class="scroll"><table>
@@ -202,7 +202,7 @@
       <tr><th>MegaLoc + LightGlue</th><td><b>478 / 478</b></td><td><b>172 / 173</b></td><td>148 / 196</td><td>42 / 48</td></tr>
       <tr class="us"><th>Localization JEPA</th><td><b>478 / 478</b></td><td>169 / 173</td><td><b>153 / 196</b></td><td>40 / 48</td></tr>
     </tbody></table></div>
-  <p class="note">Scored on recorded logs of real cars, by a rule fixed beforehand. Every method is accurate enough on Boreas and 4Seasons, so Localization JEPA has no clear advantage here. The Oxford labels give an implausibly high number of turns for one drive, so that column is less reliable.</p>
+  <p class="note">Scored on recorded logs of real cars. The methods are nearly equal on Boreas and 4Seasons, and the Oxford column is less reliable because its position labels are noisy.</p>
 
   <div class="scroll"><table>
     <caption>Measuring the offset: mean of per-drive median errors</caption>
@@ -213,7 +213,7 @@
       <tr class="us"><th rowspan="2">Boreas<small>29 drives</small></th><th>Localization JEPA</th><td>13.0</td><td>8.0</td><td>0.20</td><td>64.26</td></tr>
       <tr><th>LightGlue</th><td><b>11.8</b></td><td><b>7.1</b></td><td><b>0.13</b></td><td><b>70.37</b></td></tr>
     </tbody></table></div>
-  <p class="note">Both methods use the map image chosen by Localization JEPA. One Boreas drive in the opposite direction, where both score 0%, is left out. With it the shares are 62.12 and 68.03.</p>
+  <p class="note">Both methods start from the photo chosen by Localization JEPA. One Boreas drive in the opposite direction, where both score 0%, is left out, and with it the shares are 62.12 and 68.03.</p>
   </details>
 </section>
 
@@ -222,6 +222,7 @@
   <ul>
     <li>The route must have been driven and photographed before, every 5 to 10&nbsp;m</li>
     <li>Very dark roads remain hard, as the Brisbane night drive shows</li>
+    <li>In Ho Chi Minh City it is less reliable on some streets</li>
     <li>It does not see traffic lights, pedestrians or obstacles</li>
     <li>It has steered a car in simulation only, and results on real cars come from recorded logs</li>
   </ul>
@@ -234,17 +235,17 @@
 </div></footer>
 
 <script src="lib/leaflet.js"></script>
-<script src="data.js?v=14"></script>
-<script src="city.js?v=14"></script>
-<script src="bench.js?v=14"></script>
-<script src="pilot.js?v=14"></script>
-<script src="app.js?v=14"></script>
-<script src="ride.js?v=14"></script>
-<script src="lane.js?v=14"></script>
-<script src="top.js?v=14"></script>
-<script src="compare.js?v=14"></script>
-<script src="versus.js?v=14"></script>
-<script src="method.js?v=14"></script>
-<script src="stage.js?v=14"></script>
+<script src="data.js?v=15"></script>
+<script src="city.js?v=15"></script>
+<script src="bench.js?v=15"></script>
+<script src="pilot.js?v=15"></script>
+<script src="app.js?v=15"></script>
+<script src="ride.js?v=15"></script>
+<script src="lane.js?v=15"></script>
+<script src="top.js?v=15"></script>
+<script src="compare.js?v=15"></script>
+<script src="versus.js?v=15"></script>
+<script src="method.js?v=15"></script>
+<script src="stage.js?v=15"></script>
 </body>
 </html>

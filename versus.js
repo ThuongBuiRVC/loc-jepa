@@ -4,9 +4,9 @@
   const METHOD = ["Localization JEPA", "NetVLAD", "CosPlace", "EigenPlaces", "SALAD", "BoQ", "MegaLoc"], SECONDS = 2.2;
   const MAP = [7.2, 16.38, 8.19, 8.19, 33.79, 49.15, 33.79], DRIVES = COMPARE.drives;                          // MB for 1,000 places
   const TEXT = {
-    germany: ["Country road in Germany", "On this road Localization JEPA is right for 93 of 100 photos, while the next best method is right for 76"],
-    toronto: ["Winter in Toronto", "In falling snow Localization JEPA is right for 93 of 100 photos, while the next best method is right for 85"],
-    brisbane: ["Night in Brisbane", "This drive is at night with few street lights, and here BoQ, SALAD and MegaLoc do better, while on the other four drives of the same road Localization JEPA is right for 98 of 100 photos"],
+    germany: ["Country road in Germany", "On this road Localization JEPA is right in 93% of the photos and the next best method in 76%"],
+    toronto: ["Winter in Toronto", "In falling snow Localization JEPA is right in 93% of the photos and the next best method in 85%"],
+    brisbane: ["Night in Brisbane", "At night with few street lights BoQ, SALAD and MegaLoc do better, while on the other four drives of this road Localization JEPA is right in 98% of the photos"],
   };
   const at = $("versus-at"), go = $("versus-go"), box = $("versus");
   const cells = METHOD.map((name, m) => {
@@ -39,7 +39,7 @@
     now = DRIVES[n];
     at.value = now.live.findIndex((_, k) => new Set(now.off.map((r) => r[k] < now.near)).size > 1);          // the first photo on which the methods disagree
     if (seen) show();
-    $("versus-over").textContent = `Photos answered within ${now.near} m of the car on this drive`;
+    $("versus-over").textContent = `Right place within ${now.near} m of the car`;
     $("versus-bars").innerHTML = METHOD.map((name, m) => `<span class="${m ? "" : "us"}">${name}</span><i style="--k:${now.right[m] / 100}"><b>${now.right[m] < 1 ? now.right[m].toFixed(1) : Math.round(now.right[m])}%</b></i>`).join("");
     $("versus-says").textContent = TEXT[now.name][1];
     if (timer) run(true);
@@ -51,6 +51,6 @@
 
   const right = COMPARE.scores.map(([toronto, germany]) => (toronto + germany) / 2), order = METHOD.map((_, m) => m).sort((a, b) => (a && b ? right[b] - right[a] : a - b));
   const bar = (k, text, m) => `<p class="${m ? "" : "us"}"><i style="--k:${k}"></i>${text}</p>`;
-  $("duel").innerHTML = "<span></span><h3>Right place found</h3><h3>Map for a 100 km route <small>smaller is better</small></h3>" + order.map((m) =>
+  $("duel").innerHTML = "<span></span><h3>Right place within 2.5 m <small>Boreas and 4Seasons</small></h3><h3>Map for a 100 km route <small>smaller is better</small></h3>" + order.map((m) =>
     `<span class="${m ? "" : "us"}">${METHOD[m]}</span>${bar(right[m] / 100, `${right[m].toFixed(1)}%`, m)}${bar(MAP[m] / Math.max(...MAP), `${MAP[m].toFixed(1)} MB`, m)}`).join("");
 }
